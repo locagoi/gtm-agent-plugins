@@ -1,6 +1,6 @@
 ---
 name: closed-loop
-description: Use once a campaign is live and the question becomes "how do I keep it running and improving". The entry point to the closed outbound loop — find, enrich, enroll, handle replies, keep deliverability healthy, optimize, draft the next playbook from what won, and start again — and the rules every loop skill obeys (read freely, write only after confirmation, verify results instead of trusting job status). Routes to health-check, sourcing-topup, enroll-outreach, reply-triage, deliverability, optimize-outreach and playbook-from-winners.
+description: Use once a campaign is live and the question becomes "how do I keep it running and improving". The entry point to the closed outbound loop — find, enrich, enroll, handle replies, keep deliverability healthy, optimize, draft the next playbook from what won, and start again — and the rules every loop skill obeys (read freely, write only after confirmation, verify results instead of trusting job status). Routes to health-check, sourcing-topup, signal-page, organize-table, enroll-outreach, reply-triage, deliverability, optimize-outreach and playbook-from-winners.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
@@ -36,6 +36,8 @@ key, and can be run by hand or on a schedule.
 |---|---|---|---|
 | 0 | **`health-check`** | Is anything broken or silently stalled right now? | never |
 | 1 | **`sourcing-topup`** | Will the sequences have enough qualified leads tomorrow? | gated |
+| 1b | **`signal-page`** | Is there a public page that proves the signal, with at least ten real companies? | publish gated |
+| 1c | **`organize-table`** | Is the table readable, and cut into company and contact tables? | display only |
 | 2 | **`enroll-outreach`** | Who passed the gate and is ready to enter a sequence? | gated |
 | 3 | **`reply-triage`** | Which replies need an answer, and what should it say? | sends gated |
 | 4 | **`deliverability`** | Do our mails still land in the inbox? | gated |

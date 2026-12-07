@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / 'gtm/skills'
-LOOP = ['closed-loop', 'health-check', 'sourcing-topup', 'enroll-outreach', 'reply-triage',
+LOOP = ['closed-loop', 'health-check', 'sourcing-topup', 'signal-page', 'organize-table', 'enroll-outreach', 'reply-triage',
         'deliverability', 'optimize-outreach', 'playbook-from-winners']
 
 
