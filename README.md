@@ -71,7 +71,7 @@ A human approves a campaign before it sends. The gate sits at the switch, not on
 individual message: once a sequence is armed, the scheduler sends the follow-ups on its own.
 Knowing exactly where your gate sits is the whole job.
 
-Full documentation: <https://www.cegtec.net/en/gtm-goat/docs/interfaces/connecting-agents/>
+Full documentation: <https://www.cegtec.net/en/gtm-goat/docs/interfaces/connecting-agents/?utm_source=github&utm_medium=readme&utm_campaign=gtm-agent-plugins&utm_content=docs>
 
 ---
 
@@ -98,6 +98,27 @@ workspace.
 ```
 
 Start at **`gtm-quickstart`** and it walks you through all nine.
+
+## Example run with demo data
+
+Every name and number below is invented, to show the shape of a run.
+
+```
+You:    gtm-quickstart                      (goal: "agencies that need more qualified meetings")
+Agent:  intake done -> ICP, persona, offer, proof, angle saved as assets
+Agent:  table "Demo Agencies" built: source -> qualify -> enrich -> copy
+        first bounded run: 20 rows read by you, 17 pass the ICP gate, 3 dropped with a reason
+You:    yes, enroll the 17
+Agent:  sequence armed, 3 steps, one sender, daily limit respected
+        ... a week later ...
+You:    closed-loop
+Agent:  health-check green. optimize-outreach: step 2 variant B ahead, sample too small, keep running.
+        signal-page: 12 qualified signal companies, draft ready, publishing waits for your yes.
+```
+
+Each station is its own skill and can run on a schedule. To measure what the repo itself brings
+in, links to cegtec.net from this README carry `utm_source=github` and
+`utm_campaign=gtm-agent-plugins`.
 
 ## The skills
 
@@ -199,12 +220,12 @@ A sample of the rules, each with its evidence in `benchmarks.md`:
 Platform findings are directional patterns aggregated across all workspaces, reported as
 ratios only — no per-customer figures, no campaign volumes, nothing attributable to any
 customer. Operator figures come from cegtec's published practice at
-[cegtec.net/academy](https://www.cegtec.net/academy). Neither is a promise — they are
+[cegtec.net/academy](https://www.cegtec.net/academy?utm_source=github&utm_medium=readme&utm_campaign=gtm-agent-plugins&utm_content=academy). Neither is a promise — they are
 reference points to argue with.
 
 ## Prerequisites
 
-1. A **GTM Automation workspace**. There is no self-service access yet: [Book a demo](https://www.cegtec.net/book) to get one.
+1. A **GTM Automation workspace**. There is no self-service access yet: [Book a demo](https://www.cegtec.net/book?utm_source=github&utm_medium=readme&utm_campaign=gtm-agent-plugins&utm_content=install) to get one.
 2. Your **workspace MCP key** — in the app (`https://app.cegtec.net`): **Erweiterungen /
    Extensions → MCP**. Per workspace and secret; treat it like a password.
 3. **Node 18+** for the `gtm` CLI.
@@ -345,5 +366,5 @@ gtm/
 
 ## Support
 
-info@cegtec.net · https://app.cegtec.net · [Academy](https://www.cegtec.net/academy) ·
+info@cegtec.net · https://app.cegtec.net · [Academy](https://www.cegtec.net/academy?utm_source=github&utm_medium=readme&utm_campaign=gtm-agent-plugins&utm_content=footer) ·
 [Docs](https://www.cegtec.net/gtm-goat/docs/)
