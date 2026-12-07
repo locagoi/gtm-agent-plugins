@@ -117,6 +117,8 @@ Start at **`gtm-quickstart`** and it walks you through all nine.
 | **`closed-loop`** | **After launch, start here.** The loop that keeps a live campaign running and improving, and the rules every loop skill obeys: read freely, write only after a yes, verify results instead of trusting job status. |
 | **`health-check`** | Read-only snapshot: what actually went out against capacity, silent failures, senders, inboxes, replies, open platform issues — one verdict per sequence. |
 | **`sourcing-topup`** | Keep sequences fed: supply against tomorrow's need, the source ladder, dry run → capped live run → verify. |
+| **`signal-page`** | Turn a qualified signal table into a page of at least ten real signal companies, each with dated evidence and a source link. Publishing waits for a yes. |
+| **`organize-table`** | Sort, group and hide columns, save a working view, split mixed tables into company and contact tables. Display only. |
 | **`enroll-outreach`** | Four proofs per lead before it enters a sequence (suppression, history, rendered copy, pre-send checks), fitted to sender capacity. |
 | **`reply-triage`** | Read the thread, classify, draft, and hold every send for a per-reply yes. Opt-outs are suppressed, never pitched. |
 | **`deliverability`** | Burned / untested / healthy on real placement and bounce data, domain authentication, and the smallest reversible fix. |
@@ -332,6 +334,8 @@ gtm/
     closed-loop/SKILL.md            # ← after launch: the loop and its rules
     health-check/SKILL.md           #   the gauge (read-only)
     sourcing-topup/SKILL.md         #   1 find + enrich
+    signal-page/SKILL.md            #   1b signal page, >= 10 companies
+    organize-table/SKILL.md         #   1c tidy and split tables
     enroll-outreach/SKILL.md        #   2 enroll
     reply-triage/SKILL.md           #   3 replies
     deliverability/SKILL.md         #   4 inbox placement
