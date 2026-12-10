@@ -2,7 +2,7 @@
 
 Two sources, kept apart on purpose.
 
-**A — Platform patterns.** Directional findings from campaigns running on GTM Automation,
+**A — Platform patterns.** Directional findings from campaigns running on GTM GOAT,
 aggregated across all workspaces. Reported as ratios and rounded rates only: no per-customer
 figures, no campaign volumes, no dataset counts. Nothing here is attributable to any
 workspace, campaign or contact.

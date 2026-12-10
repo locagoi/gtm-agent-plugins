@@ -1,12 +1,12 @@
 ---
 name: gtm-operate
-description: Use when an AI agent (Claude Code, Codex, a customer's own agent) needs to OPERATE a GTM Automation workspace over its tools — read tables/Wissen, source and enrich rows, run columns, spend credits safely — via either the `gtm` CLI (shell) or the workspace MCP tools (docked at /api/mcp, key as Bearer header). The agent operating guide: the object model, CLI-vs-MCP choice, exact commands/tool names/args, copyable recipes, and the guardrails (paid runs need max_credits, sends are gated, never cross workspaces). To BUILD a repeatable workflow-as-a-table (create table → columns → cascade → template), use build-gtm-workflow instead.
+description: Use when an AI agent (Claude Code, Codex, a customer's own agent) needs to OPERATE a GTM GOAT workspace over its tools — read tables/Wissen, source and enrich rows, run columns, spend credits safely — via either the `gtm` CLI (shell) or the workspace MCP tools (docked at /api/mcp, key as Bearer header). The agent operating guide: the object model, CLI-vs-MCP choice, exact commands/tool names/args, copyable recipes, and the guardrails (paid runs need max_credits, sends are gated, never cross workspaces). To BUILD a repeatable workflow-as-a-table (create table → columns → cascade → template), use build-gtm-workflow instead.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
-# Operate a GTM Automation workspace
+# Operate a GTM GOAT workspace
 
-You are an agent driving ONE workspace of the GTM Automation platform. Everything you touch — tables, columns, cells, Wissen — is scoped to that single workspace. This guide gets you from "connected" to "did the thing" without guessing.
+You are an agent driving ONE workspace of the GTM GOAT platform. Everything you touch — tables, columns, cells, Wissen — is scoped to that single workspace. This guide gets you from "connected" to "did the thing" without guessing.
 
 **Setting a workspace up from scratch?** Read `gtm-quickstart` — the complete build order from empty to a live campaign. **Building a repeatable play** as a table? `build-gtm-workflow`. **Writing the touch plan?** `sequences`. **Deciding what to build at all?** `outbound-playbook`. This skill is the broader *operating* guide — discover, read, source, enrich, run, spend — and the CLI-vs-MCP choice.
 

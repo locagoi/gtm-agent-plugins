@@ -1,6 +1,6 @@
 ---
 name: first-campaign
-description: Use as the fastest start, right after connecting a GTM Automation workspace, when the user says "first campaign", "set up from my website" or "show me what this does in ten minutes". From the user's own website to Wissen assets, an ICP, about 50 target companies with a buying signal in a table, and an email sequence saved as a DRAFT. Never enrolls, never sends, never releases. Ends by handing over to gtm-quickstart stage 4 (senders and channel).
+description: Use as the fastest start, right after connecting a GTM GOAT workspace, when the user says "first campaign", "set up from my website" or "show me what this does in ten minutes". From the user's own website to Wissen assets, an ICP, about 50 target companies with a buying signal in a table, and an email sequence saved as a DRAFT. Never enrolls, never sends, never releases. Ends by handing over to gtm-quickstart stage 4 (senders and channel).
 allowed-tools: Bash, Read
 ---
 

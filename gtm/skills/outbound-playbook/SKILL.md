@@ -1,6 +1,6 @@
 ---
 name: outbound-playbook
-description: Use when deciding WHAT to build in a GTM Automation workspace, not how — choosing an ICP, picking a channel, setting cadence and volume, writing copy that survives spam filters, and judging whether a campaign is working. The go-to-market method behind the mechanics, with the numbers it rests on (benchmarks.md). Read this before drafting Wissen assets or a sequence; read gtm-quickstart for the build order, sequences for the touch plan, draft-gtm-play for the asset-by-asset methodology.
+description: Use when deciding WHAT to build in a GTM GOAT workspace, not how — choosing an ICP, picking a channel, setting cadence and volume, writing copy that survives spam filters, and judging whether a campaign is working. The go-to-market method behind the mechanics, with the numbers it rests on (benchmarks.md). Read this before drafting Wissen assets or a sequence; read gtm-quickstart for the build order, sequences for the touch plan, draft-gtm-play for the asset-by-asset methodology.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 

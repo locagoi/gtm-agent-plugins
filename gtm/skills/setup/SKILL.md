@@ -1,16 +1,16 @@
 ---
 name: setup
-description: Use FIRST, right after installing the gtm plugin, to connect Claude Code to a GTM Automation workspace. Guides the agent through installing the `gtm` CLI, logging in with the workspace MCP key, and validating the connection with `gtm whoami` + `gtm tools`. Once connected, go to gtm-quickstart for the complete build path from empty workspace to live campaign.
+description: Use FIRST, right after installing the gtm plugin, to connect Claude Code to a GTM GOAT workspace. Guides the agent through installing the `gtm` CLI, logging in with the workspace MCP key, and validating the connection with `gtm whoami` + `gtm tools`. Once connected, go to gtm-quickstart for the complete build path from empty workspace to live campaign.
 allowed-tools: Bash, Read
 ---
 
-# Set up the gtm connection to a GTM Automation workspace
+# Set up the gtm connection to a GTM GOAT workspace
 
 This skill gets a freshly installed `gtm` plugin from "installed" to "connected and verified".
 Verify existing setup first, then do only the missing steps. Never guess a key.
 
 **Prerequisites (inspect existing state before requesting input):**
-- The user has a **GTM Automation workspace**. MCP access is included in every plan.
+- The user has a **GTM GOAT workspace**. MCP access is included in every plan.
 - The user has their **workspace MCP key**. It comes from the app: **Erweiterungen / Extensions -> MCP**. It is per-workspace and secret — the user pastes it; you never print it in full.
 - Node 18+ is available (the CLI needs it).
 

@@ -1,6 +1,6 @@
 ---
 name: gtm-handoffs
-description: Use when connecting the pieces of a GTM Automation workspace — how Wissen assets, Playbooks, Quellen, Tabellen, Sequenzen and Workflows link to each other, which mechanism and tool creates each connection, how a Workflow actually runs (trigger → steps → dry run → live), and which connections do NOT exist. Read this before wiring a motion end-to-end, before extending an existing one, and whenever a build "looks finished" but nothing fires. To build the table itself, use build-gtm-workflow; to operate a workspace day to day, use gtm-operate.
+description: Use when connecting the pieces of a GTM GOAT workspace — how Wissen assets, Playbooks, Quellen, Tabellen, Sequenzen and Workflows link to each other, which mechanism and tool creates each connection, how a Workflow actually runs (trigger → steps → dry run → live), and which connections do NOT exist. Read this before wiring a motion end-to-end, before extending an existing one, and whenever a build "looks finished" but nothing fires. To build the table itself, use build-gtm-workflow; to operate a workspace day to day, use gtm-operate.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
