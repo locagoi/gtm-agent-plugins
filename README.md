@@ -145,6 +145,7 @@ in, links to cegtec.net from this README carry `utm_source=github` and
 | **`deliverability`** | Burned / untested / healthy on real placement and bounce data, domain authentication, and the smallest reversible fix. |
 | **`optimize-outreach`** | Measure per sequence, step and variant against a bar fixed in advance; at most three proposals, each with evidence. Changes nothing by itself. |
 | **`playbook-from-winners`** | Draft the next playbook from what provably converted here — the analogous winner, the pattern, the reason it works. Created as an inert draft. |
+| **`campaign-diagnosis`** | Daily per sequence: deliverability → ICP → copy and offer → pattern of the positives, an append-only sends-per-positive series, and at most three isolated test proposals. Read-only. |
 
 Plus **a wired MCP connection** — the `gtm` MCP server pointed at your workspace. Claude Code
 prompts for your key when the plugin is enabled and stores it in secure storage, never in a
@@ -362,6 +363,7 @@ gtm/
     deliverability/SKILL.md         #   4 inbox placement
     optimize-outreach/SKILL.md      #   5 optimize
     playbook-from-winners/SKILL.md  #   6 the next playbook
+    campaign-diagnosis/SKILL.md     # where a live campaign loses, week over week
 ```
 
 ## Support
