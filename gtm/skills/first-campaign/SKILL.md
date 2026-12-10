@@ -58,8 +58,8 @@ gtm call wissen_asset_get --input '{"asset_id":"<icp-id>"}' --json
 Read it with the user. A website rarely states bad-fit criteria, company size or regions; if
 they are empty, ask for them in one question or write them as a visible assumption, then save
 a new revision (`wissen_asset_create` with `asset_id`). Turn the ICP into **one sentence with a
-buying signal**, for example: *regulated organisations in Germany, 200 to 2,000 employees, that
-posted IT administrator or data protection roles since last month*. The signal is what makes
+buying signal**, for example (invented): *Acme-type logistics firms in Austria, 50 to 500
+employees, that opened a new warehouse in the last 90 days*. The signal is what makes
 the list worth contacting now.
 
 ## Step 4: About 50 companies with a signal (2 to 4 min)
@@ -68,7 +68,7 @@ Create the playbook first, so the table and the sequence have a home, and pin th
 
 ```bash
 gtm call workspace_object_create --input '{"kind":"playbook","spec":{
-  "name":"First campaign","language":"de","messaging_channels":["email"],
+  "name":"First campaign","language":"<de|en|…>","messaging_channels":["email"],
   "outreach_paused":true}}' --json
 gtm call playbook_asset_pin --input '{"playbook_id":"<id>","asset_id":"<icp-id>","slot":"icp"}' --json
 # same for persona and offer
@@ -109,7 +109,8 @@ gtm call create_sequence --input '{"playbook_id":"<id>","channel":"email",
 
 - Built-in slots only (`{{first_name}}`, `{{company_name}}`, `{{sender_name}}`); cell slots
   come later with the enroll column.
-- Short: about 80 words for the opener, 50 for the follow-up. One form of address throughout.
+- Short: an opener a reader takes in at a glance, and a shorter follow-up. Set your own word
+  limit. One form of address throughout.
 - Copy draws on the offer and positioning assets, never on a claim the website does not make.
 - `create_sequence` returns `status: draft` and warnings (for example a missing opt-out line or
   sender identification). Show the warnings; they are the to-do list for stage 4.
@@ -128,5 +129,5 @@ One block, in this order:
 3. Credits per step as the tools reported them; "not reported" where a tool gave no figure.
 4. What did not work, verbatim from the tool, without a workaround around the product.
 5. Next: **`gtm-quickstart`, stage 4 (senders and channel)**. Then the sequence copy is
-   finished, the enroll column is built and the first bounded run of 20 rows is read by a
+   finished, the enroll column is built and a first small bounded run (for example 20 rows) is read by a
    human before anything sends.

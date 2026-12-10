@@ -44,8 +44,8 @@ Rules:
 - No persona, signal or reference customer without a source.
 - Claims taken from the website ("99.9 % uptime", certifications) are the company's own
   statements; confirm them with the customer before they appear in copy.
-- No promise of a free trial and no claim about a shared history with the recipient in any
-  angle — those end up in copy.
+- No offer term (trial, discount, guarantee) the offer source does not state, and no claim of
+  prior contact with the recipient unless the CRM shows it. Angles end up in copy.
 
 ## 3. Check before proposing
 
