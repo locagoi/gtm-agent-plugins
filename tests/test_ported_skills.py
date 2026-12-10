@@ -32,6 +32,11 @@ class EverySkill(unittest.TestCase):
             self.assertIn('changes nothing', text, name)
             self.assertIn('`closed-loop`', text, name)
 
+    def test_wissen_is_proposed_never_activated(self):
+        text = ' '.join((ROOT / 'wissen-from-evidence' / 'SKILL.md').read_text().lower().split())
+        for rule in ['propose_wissen_change', 'never activate', 'verbatim', 'hypothesis']:
+            self.assertIn(rule, text)
+
 
 if __name__ == '__main__':
     unittest.main()

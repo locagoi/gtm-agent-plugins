@@ -129,6 +129,7 @@ in, links to cegtec.net from this README carry `utm_source=github` and
 | **`outbound-playbook`** | *What* to build: ICP breadth, channel choice, cadence, copy rules, volume, what to measure. Includes `benchmarks.md` — the numbers every rule rests on. |
 | **`validate-gtm-theses`** | The layer *above* the play: a campaign is one cycle of a hypothesis test. Competing theses, one variable per run, first contact as a measuring instrument. |
 | **`draft-gtm-play`** | The strategy layer, asset by asset: ICP → persona → offer → proof → angle → signals, with the quality bars. |
+| **`wissen-from-evidence`** | Call notes, offer, website and CRM into ICP, persona, offer, proof and angle as proposals: every statement sourced, every quote verbatim, assumptions marked as hypotheses. A human approves. |
 | **`build-gtm-workflow`** | Build a play as a table: columns, output schemas, gates, cascade, template. Includes `three-table-play.md` — the canonical accounts → people → outreach layout. |
 | **`sequences`** | The touch plan: seven step kinds, cadence, slots, senders, enrollment, stop rules. Includes `copy-patterns.md` — per-channel copy structure and the pre-send check. |
 | **`plays`** | **Nine ready-to-run motions**, each with its sources, columns, gates and tool calls: local business outreach · own-post engagers · keyword signals · job openings · inbound qualification · website visitors · lost-deal reactivation · CRM blacklist sync · CRM mining. |
@@ -341,6 +342,7 @@ gtm/
                      benchmarks.md  #   the numbers behind every rule
     validate-gtm-theses/SKILL.md    # the campaign as a hypothesis test
     draft-gtm-play/SKILL.md         # strategy, asset by asset
+    wissen-from-evidence/SKILL.md   # Wissen assets as sourced proposals
     build-gtm-workflow/SKILL.md     # build a play as a table
                       three-table-play.md   # accounts → people → outreach
     sequences/SKILL.md              # the touch plan
