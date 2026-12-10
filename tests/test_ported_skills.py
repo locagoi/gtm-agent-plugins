@@ -37,6 +37,15 @@ class EverySkill(unittest.TestCase):
         for rule in ['propose_wissen_change', 'never activate', 'verbatim', 'hypothesis']:
             self.assertIn(rule, text)
 
+    def test_first_campaign_stays_a_draft(self):
+        text = ' '.join((ROOT / 'first-campaign' / 'SKILL.md').read_text().lower().split())
+        for rule in ['wissen_from_website', 'get_companies', 'create_sequence', 'draft',
+                     'never enrolls, never sends, never releases', 'outreach_paused',
+                     '`gtm-quickstart`, stage 4']:
+            self.assertIn(rule, text)
+        for banned in ['enroll_sequence', 'release_sequence', 'set_playbook_status', 'free', 'kostenlos', 'gratis']:
+            self.assertNotIn(banned, text)
+
 
 if __name__ == '__main__':
     unittest.main()

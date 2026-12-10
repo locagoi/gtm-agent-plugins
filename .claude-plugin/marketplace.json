@@ -10,7 +10,7 @@
       "name": "gtm",
       "source": "./gtm",
       "description": "Zero to a live outbound campaign, nine ready-to-run plays, the template copy doctrine, the goals/agents/loops that make a workspace run itself, and the closed outbound loop that keeps a live campaign fed, answered, deliverable and improving. Includes the gtm CLI and the workspace MCP connection.",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "author": {
         "name": "cegtec",
         "email": "info@cegtec.net"

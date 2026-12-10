@@ -22,7 +22,10 @@ Goal (a campaign for this ICP)
 
 1. Install the plugin: `/plugin marketplace add locagoi/gtm-agent-plugins`, then `/plugin install gtm@gtm-plugins` (details under [Install](#install)).
 2. Enter your workspace MCP key when Claude Code asks. It is stored in secure storage and sent as a header, never in the URL.
-3. Tell your agent: `gtm-quickstart`. It walks the nine stages below.
+3. Tell your agent: `first-campaign`. The fastest start: your website becomes ICP, persona and
+   offer, then about 50 target companies with a buying signal land in a table and an email
+   sequence is saved as a draft, in about ten minutes. Nothing is enrolled or sent. When you want
+   the full path, `gtm-quickstart` walks the nine stages below.
 
 Not a read-only lookup: the agent executes (research, qualify, write, enroll), from the same connection, in the same session.
 
@@ -125,6 +128,7 @@ in, links to cegtec.net from this README carry `utm_source=github` and
 | Skill | What it is |
 |---|---|
 | **`setup`** | Guided first run: install the CLI, log in with your workspace key, validate. |
+| **`first-campaign`** | **Fastest start.** Own website → Wissen assets → ICP with a buying signal → about 50 companies → sequence draft, in about ten minutes. Never enrolls or sends; hands over to `gtm-quickstart` stage 4. |
 | **`gtm-quickstart`** | **Start here.** The nine stages above, with a checkpoint at the end of each. Includes `intake.md` — the discovery questions the build actually consumes. |
 | **`outbound-playbook`** | *What* to build: ICP breadth, channel choice, cadence, copy rules, volume, what to measure. Includes `benchmarks.md` — the numbers every rule rests on. |
 | **`validate-gtm-theses`** | The layer *above* the play: a campaign is one cycle of a hypothesis test. Competing theses, one variable per run, first contact as a measuring instrument. |
@@ -336,6 +340,7 @@ gtm/
   .claude-plugin/plugin.json        # manifest + MCP server + userConfig (workspace_mcp_key)
   skills/
     setup/SKILL.md                  # connect and validate
+    first-campaign/SKILL.md         # ← fastest start: website to sequence draft in ~10 min
     gtm-quickstart/SKILL.md         # ← start here: zero to live campaign
                    intake.md        #   the discovery questions
     outbound-playbook/SKILL.md      # what to build, and why
