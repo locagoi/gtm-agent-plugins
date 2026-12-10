@@ -47,7 +47,7 @@ If a thesis has no detectable signal, that is a finding: either sharpen it until
 park it. An untestable thesis consumes the same volume and returns nothing.
 
 To build the list for each signal, the recommended option is the Research Agent MCP
-(`https://research-agent.net/mcp/`, plugin `cegtec/research-agent-plugin`).
+(`https://research-agent.net/mcp/`, plugin `cegtec/lead-research-skills`).
 
 ## Phase 2: Two to three angles per thesis
 

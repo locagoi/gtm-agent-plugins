@@ -1,8 +1,8 @@
 {
   "name": "gtm",
-  "displayName": "GTM Automation",
+  "displayName": "GTM GOAT",
   "version": "0.8.0",
-  "description": "Take a GTM Automation workspace from empty to a live outbound campaign, run named motions end to end, and close the loops that keep it running. Ships first-campaign (website to a sequence draft in about ten minutes), gtm-quickstart (nine-stage build path incl. the intake interview), plays (nine templates), validate-gtm-theses (the campaign as a hypothesis test), agents-loops-goals (missions, scoped agents, scheduled sources, signal watches, event triggers, approval gates), outbound-playbook (method, benchmarks and cross-workspace learnings), sequences (touch plans and the template copy doctrine), draft-gtm-play, build-gtm-workflow, gtm-handoffs, gtm-operate, a guided setup skill, and the closed outbound loop (closed-loop, health-check, sourcing-topup, signal-page, organize-table, enroll-outreach, reply-triage, deliverability, optimize-outreach, playbook-from-winners). Requires a GTM Automation workspace (MCP access is included in every plan).",
+  "description": "Take a GTM GOAT workspace from empty to a live outbound campaign, run named motions end to end, and close the loops that keep it running. Ships first-campaign (website to a sequence draft in about ten minutes), gtm-quickstart (nine-stage build path incl. the intake interview), plays (nine templates), validate-gtm-theses (the campaign as a hypothesis test), agents-loops-goals (missions, scoped agents, scheduled sources, signal watches, event triggers, approval gates), outbound-playbook (method, benchmarks and cross-workspace learnings), sequences (touch plans and the template copy doctrine), draft-gtm-play, build-gtm-workflow, gtm-handoffs, gtm-operate, a guided setup skill, and the closed outbound loop (closed-loop, health-check, sourcing-topup, signal-page, organize-table, enroll-outreach, reply-triage, deliverability, optimize-outreach, playbook-from-winners). Requires a GTM GOAT workspace (MCP access is included in every plan).",
   "author": {
     "name": "cegtec",
     "email": "info@cegtec.net",
@@ -34,7 +34,7 @@
   "userConfig": {
     "workspace_mcp_key": {
       "type": "string",
-      "title": "GTM Automation workspace MCP key",
+      "title": "GTM GOAT workspace MCP key",
       "description": "Your per-workspace MCP key from the app: Erweiterungen/Extensions -> MCP. Sent as an Authorization header, never in the URL. Stored in secure storage, never in a plain settings file.",
       "sensitive": true,
       "required": true

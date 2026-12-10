@@ -4,7 +4,7 @@
     "name": "cegtec",
     "email": "info@cegtec.net"
   },
-  "description": "The complete outbound setup guide as a Claude Code plugin: take a GTM Automation workspace from empty to a live campaign in one session — intake, Wissen assets, playbook, table, sequence, enrollment — plus the go-to-market method and benchmarks behind it, the gtm CLI, and the wired workspace MCP connection.",
+  "description": "The complete outbound setup guide as a Claude Code plugin: take a GTM GOAT workspace from empty to a live campaign in one session — intake, Wissen assets, playbook, table, sequence, enrollment — plus the go-to-market method and benchmarks behind it, the gtm CLI, and the wired workspace MCP connection.",
   "plugins": [
     {
       "name": "gtm",

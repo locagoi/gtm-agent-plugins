@@ -1,6 +1,6 @@
 ---
 name: gtm-quickstart
-description: Use to take a GTM Automation workspace from empty to a live, sending campaign in one working session — the complete build order: intake interview, Wissen assets, playbook, table (source → qualify → enrich → copy → enroll), sequence, workflow, first bounded run, and the measurement loop. Start here for "set up my workspace", "get me from zero to outreach", "build my first campaign". Each stage names the next skill to go deep on.
+description: Use to take a GTM GOAT workspace from empty to a live, sending campaign in one working session — the complete build order: intake interview, Wissen assets, playbook, table (source → qualify → enrich → copy → enroll), sequence, workflow, first bounded run, and the measurement loop. Start here for "set up my workspace", "get me from zero to outreach", "build my first campaign". Each stage names the next skill to go deep on.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
