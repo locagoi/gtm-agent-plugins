@@ -4,7 +4,7 @@
 
 ## Start here
 
-1. **Sign up for GTM GOAT** on the Free plan (2,000 credits): [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills)
+1. **Sign up for GTM GOAT**: [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills)
 2. **Connect your agent.** Sign-in runs through OAuth in the browser on first use. Clients without OAuth use the workspace key from **Extensions** in the web app ([docs](https://www.cegtec.net/en/gtm-goat/docs/interfaces/connecting-agents/?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills)).
 
    **Claude Code**
@@ -219,9 +219,30 @@ reactions), which the agent installs rather than rebuilds. And **nineteen house 
 structured data** via `get_play(id)`, including `full_gtm_chain`: the whole path from the
 customer's own data to a scaled winner, in ten callable modules.
 
-Every play carries the cost gate that matters: contact enrichment costs up to 25 credits a row
-against 2 for qualification, so qualification always runs first and the expensive column is
+Every play carries the cost gate that matters: contact enrichment costs a multiple of
+qualification per row, so qualification always runs first and the expensive column is
 gated on its verdict.
+
+## Modules and plays (mirrored from GTM GOAT)
+
+The same modules and plays that run natively inside GTM GOAT, in English, mirrored from the
+product catalog. **Modules** (`gtm/modules/`) are the ten building steps, from knowledge out of
+customer data to measuring and scaling winners. **Plays** (`gtm/plays/`) compose those modules
+in a fixed order and add only their own gates and parameters, plus a KPI header (main KPI,
+efficiency KPI, expected range, minimum n, stop criterion, evidence level).
+
+| Play | What it does |
+|---|---|
+| [`daily-lead-supply`](gtm/plays/daily-lead-supply/SKILL.md) | Every evening, fill tomorrow's open first contact capacity from the playbooks that work |
+| [`build-contact-table`](gtm/plays/build-contact-table/SKILL.md) | Target group → company gate → signal → contact cascade → validation → enroll, in a fixed order |
+| [`table-doctor`](gtm/plays/table-doctor/SKILL.md) | Diagnose an existing table read only, then propose repairs |
+| [`local-businesses-from-maps`](gtm/plays/local-businesses-from-maps/SKILL.md) | One sentence → Maps businesses → owner → formal email draft |
+| [`vertical-email-with-buying-signal`](gtm/plays/vertical-email-with-buying-signal/SKILL.md) | One industry, a real signal, hard qualification, three personas, four emails, cohorts |
+| [`website-visitor-topics`](gtm/plays/website-visitor-topics/SKILL.md) | Visiting companies → decision maker → a message about their topic, never the visit |
+| [`niche-offer-on-linkedin`](gtm/plays/niche-offer-on-linkedin/SKILL.md) | A narrow niche on LinkedIn with a concrete low risk entry offer |
+
+Full list with source names and versions: [`gtm/plays/README.md`](gtm/plays/README.md). Every
+play starts at evidence level `hypothesis`; your own measurement decides.
 
 ## Some of what is inside
 
@@ -252,7 +273,7 @@ reference points to argue with.
 
 ## Prerequisites
 
-1. A **GTM GOAT workspace**. Sign up on the Free plan (2,000 credits): [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=install).
+1. A **GTM GOAT workspace**. Sign up for GTM GOAT: [app.cegtec.net/register](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=install).
 2. Your **workspace MCP key**, in the app (`https://app.cegtec.net`): **Erweiterungen /
    Extensions → MCP**. Per workspace and secret; treat it like a password.
 3. **Node 18+** for the `gtm` CLI.
@@ -392,6 +413,8 @@ gtm/
     optimize-outreach/SKILL.md      #   5 optimize
     playbook-from-winners/SKILL.md  #   6 the next playbook
     campaign-diagnosis/SKILL.md     # where a live campaign loses, week over week
+  modules/<NN-name>.md              # the ten building steps, mirrored from GTM GOAT
+  plays/<name>/SKILL.md             # plays composed of modules, mirrored from GTM GOAT
 ```
 
 ## Support

@@ -7,10 +7,9 @@ cost gate matters most.
 **Shape:** Maps → qualify company → find the decision maker → qualify them → find and validate
 the email → write the copy → enroll.
 
-**Why the order:** contact enrichment costs up to 25 credits a row against 2 for
-qualification. Sourcing 2,000 Maps entries and enriching them all reserves 50,000 credits;
-qualifying first and enriching the ~400 that survive reserves about 14,000. Same campaign,
-somewhat over a quarter of the bill.
+**Why the order:** contact enrichment costs a multiple of qualification per row. Enriching
+every sourced Maps entry pays for rows that drop out right after; qualifying first and
+enriching only the survivors makes the same campaign a fraction of the bill.
 
 ---
 
@@ -92,7 +91,7 @@ gtm call workspace_table_update_column --input '{
 }' --json
 ```
 
-Verify the gate **before** spending, with a free dry run — it reports exactly how many rows the
+Verify the gate **before** spending, with a dry run without credit cost: it reports exactly how many rows the
 condition stops:
 
 ```bash
@@ -183,8 +182,8 @@ gtm call workspace_table_add_column --input '{
 }' --json
 ```
 
-Validation is not optional: validated versus unvalidated lists bounce at 0.4 % against 7.7 %
-on identical infrastructure, and a domain is spent at 8 %.
+Validation is not optional: unvalidated lists bounce many times more often than validated ones
+on identical infrastructure, and a high bounce rate burns a sending domain.
 
 Then a `resolve_contact` column writes the final sending address onto the lead: the personal
 address from `personal_email_column` first, optionally a company fallback via
@@ -239,10 +238,10 @@ maximum) and both the platform rules and data protection apply.
 gtm call workspace_table_preflight --input '{"table":"Accounts","expect":["fills_itself","enrolls_leads"]}' --json
 ```
 
-Free and deterministic: it tells you whether a new row runs through the chain at all before you
-spend anything on rows. Then 25 rows sourced → read the fit reasons → a fit rate below 60 %
-means the query or the ICP is wrong, not the volume. Then 20 generated messages, read by a
-human. Then enroll, capped.
+Deterministic, no credit cost: it tells you whether a new row runs through the chain at all before you
+spend anything on rows. Then SAMPLE_ROWS rows sourced → read the fit reasons → a fit rate below
+MIN_FIT_RATE means the query or the ICP is wrong, not the volume. Then SAMPLE_MESSAGES generated
+messages, read by a human. Then enroll, capped.
 
 Run the preflight again before scheduling the source.
 
@@ -254,16 +253,18 @@ The next region is then a new source run against the same template.
 
 ## Cost sketch
 
-| Stage | Rows | Credits/row | Total |
-|---|---|---|---|
-| Maps source | 500 | ~0.3 | ~150 |
-| `icp_fit` (`company_research`, depth `standard`) | 500 | 2 | 1,000 |
-| `research_people` (gated, ~40 %) | 200 | 2 | 400 |
-| `contact_enrichment` (gated, ~60 % of those) | 120 | **up to 25** | **≤ 3,000** |
-| validation | 120 | 1 | 120 |
-| copy fills | 120 | ~1 | ~120 |
+| Stage | Rows | Cost per row |
+|---|---|---|
+| Maps source | all sourced | low |
+| `icp_fit` (`company_research`, depth `standard`) | all sourced | moderate |
+| `research_people` (gated) | fit companies only | moderate |
+| `contact_enrichment` (gated) | people found only | **highest, a multiple of qualification** |
+| validation | enriched only | low |
+| copy fills | validated only | low |
 
-~4,800 credits worst case for ~120 contactable, qualified, validated leads — less in
-practice, because enrichment bills only what it finds (10 for an email, 15 for a phone), but
-budget the worst case or the cap stops the run half way. Ungated, the same 500 rows
-through contact enrichment alone would be 12,500 — for a list that is 60 % wrong.
+Read the real prices from `workspace_table_preflight` before you run, and budget the worst
+case or the cap stops the run half way. Enrichment bills only what it finds. Ungated, every
+sourced row would go through the most expensive column, including the rows the fit check
+would have dropped.
+
+**Autonomous version:** [`local-businesses-from-maps`](../../plays/local-businesses-from-maps/SKILL.md), mirrored from GTM GOAT.

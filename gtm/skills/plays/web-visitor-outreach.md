@@ -105,3 +105,5 @@ company-level ones. You need a legal basis, transparent information about the pr
 a working objection path. The provenance of the data must be documented — the platform's gates
 enforce the suppression side, not your legal basis. Check your case with your own counsel;
 neither this file nor the platform is legal advice.
+
+**Topic only version:** [`website-visitor-topics`](../../plays/website-visitor-topics/SKILL.md), mirrored from GTM GOAT.
