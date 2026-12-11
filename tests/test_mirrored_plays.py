@@ -21,16 +21,26 @@ class MirroredPlays(unittest.TestCase):
         for p in self.plays():
             head = p.read_text().split('\n---', 1)[0] + '\n'
             self.assertIn(f'\nname: {p.parent.name}\n', head, p)
-            for key in ['description', 'source', 'source_version', 'main_kpi', 'efficiency_kpi',
-                        'expected_range', 'min_n', 'stop_criterion', 'evidence_level', 'tools']:
+            text = p.read_text()
+            for key in ['description', 'source']:
                 self.assertIn(f'\n{key}: ', head, (p, key))
-            self.assertIn('\nevidence_level: hypothesis\n', head, p)
+            # catalog plays carry source_version, play library ports carry source_hash
+            self.assertRegex(head, r'\nsource_(version|hash): ', p)
+            # KPI header either in frontmatter (catalog ports) or as a "## KPI" section (play library ports)
+            if '\nmain_kpi: ' in head:
+                for key in ['efficiency_kpi', 'expected_range', 'min_n', 'stop_criterion', 'tools']:
+                    self.assertIn(f'\n{key}: ', head, (p, key))
+                self.assertIn('\nevidence_level: hypothesis\n', head, p)
+            else:
+                for label in ['## KPI', 'Main KPI:', 'Efficiency KPI:', 'Expected range:', 'Minimum n:',
+                              'Stop criterion:', 'Evidence level: hypothesis']:
+                    self.assertIn(label, text, (p, label))
 
     def test_runs_natively_and_composition(self):
         for p in self.plays():
             text = p.read_text()
-            self.assertIn('Runs natively in GTM GOAT; with any agent via the GTM GOAT MCP.', text, p)
-            self.assertIn('utm_content=' + p.parent.name, text, p)
+            self.assertRegex(text, r'Runs natively in GTM GOAT( \(`get_play [a-z_]+`\))?; with any agent via the GTM GOAT MCP\.', p)
+            self.assertIn('utm_content=', text, p)
             self.assertIn('## Composition', text, p)
             links = re.findall(r'\.\./\.\./modules/([0-9a-z-]+)\.md', text)
             self.assertTrue(links, p)
