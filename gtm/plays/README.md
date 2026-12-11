@@ -17,7 +17,6 @@ catalog. The vendor mirrors this folder from the product catalog.
 | [positive-reply-plan-deck](positive-reply-plan-deck/SKILL.md) | Positive reply to a lead magnet: one plan deck as a draft in the same thread | positive-leadmagnet-playbook | 1 |
 | [own-post-engagers](own-post-engagers/SKILL.md) | Engagers of your own LinkedIn posts: connect, ask, soft CTA in an A/B test | engager-eigene-posts | 1 |
 | [post-to-pipeline](post-to-pipeline/SKILL.md) | Reactors to posts on your topic, LinkedIn plus email draft from one sentence | post-to-pipeline | 1 |
-| [linkedin-weekly-posts](linkedin-weekly-posts/SKILL.md) | Weekly own posts with evidence, approval card per post, measured reactions | linkedin weekly posts skill | 1 |
 
 ## Plays from the GTM GOAT play library
 
@@ -46,4 +45,4 @@ Overlaps with the hand written plays in [`skills/plays/`](../skills/plays/SKILL.
 Every play starts at evidence level `hypothesis`. Thresholds are placeholders (`MIN_`, `MAX_`,
 `TARGET_`, `EXPECTED_RANGE`): set them from your own data.
 
-AI search plays live in [ai-search-skills](https://github.com/locagoi/ai-search-skills/blob/main/plays/geo-weekly/SKILL.md) (geo-weekly).
+Plays here are outreach only. The weekly AI search skill lives in [ai-search-skills](https://github.com/locagoi/ai-search-skills/blob/main/skills/geo-weekly.md) (geo-weekly), the weekly own posts skill in [linkedin-content-skills](https://github.com/locagoi/linkedin-content-skills/blob/main/skills/linkedin-weekly-posts/SKILL.md) (linkedin-weekly-posts).
