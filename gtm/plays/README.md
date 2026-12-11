@@ -13,6 +13,12 @@ catalog; a weekly mirror run compares versions and updates this folder.
 | [vertical-email-with-buying-signal](vertical-email-with-buying-signal/SKILL.md) | One industry, a real signal, hard qualification, three personas, cohorts | vertikale-email-mit-kaufsignal | 1 |
 | [website-visitor-topics](website-visitor-topics/SKILL.md) | Visiting companies addressed about their topic, never the visit | website-besucher-outreach | 1 |
 | [niche-offer-on-linkedin](niche-offer-on-linkedin/SKILL.md) | A narrow niche on LinkedIn with a low risk entry offer | nischen-anbieter-linkedin | 1 |
+| [reply-to-meeting-approval](reply-to-meeting-approval/SKILL.md) | Positive reply to deal and meeting draft, a human approves | antwort-zu-termin-freigabe | 1 |
+| [positive-reply-plan-deck](positive-reply-plan-deck/SKILL.md) | Positive reply to a lead magnet: one plan deck as a draft in the same thread | positive-leadmagnet-playbook | 1 |
+| [own-post-engagers](own-post-engagers/SKILL.md) | Engagers of your own LinkedIn posts: connect, ask, soft CTA in an A/B test | engager-eigene-posts | 1 |
+| [post-to-pipeline](post-to-pipeline/SKILL.md) | Reactors to posts on your topic, LinkedIn plus email draft from one sentence | post-to-pipeline | 1 |
+| [linkedin-weekly-posts](linkedin-weekly-posts/SKILL.md) | Weekly own posts with evidence, approval card per post, measured reactions | linkedin weekly posts skill | 1 |
+| [geo-weekly](geo-weekly/SKILL.md) | Weekly AI search mentions, gaps and page drafts for approval | geo-woechentlich | 1 |
 
 ## Plays from the GTM GOAT play library
 
@@ -30,6 +36,8 @@ These mirror `get_play` in GTM GOAT. Two of them are the step by step recipe beh
 | [CRM as TRIGGER: enrich new records automatically](crm-as-trigger/SKILL.md) | The user wants something to happen as soon as a record appears in the CRM: "enrich every new account", "qualify new leads automatically". | [09](../modules/09-reply-handling.md) | `crm_trigger` |
 | [Build a contact table cleanly: from source to enrollment](build-contact-table/recipe.md) | A table should turn a target group into contactable people, for example "TARGET_COMPANIES companies in your region with a hiring signal, decision makers with email, enroll them". | [03](../modules/03-find-sources.md), [04](../modules/04-qualify-companies.md), [05](../modules/05-find-and-link-contacts.md), [06](../modules/06-qualify-and-enrich-contacts.md), [08](../modules/08-enrollment.md) | `tabelle_sauber_bauen` |
 | [Table doctor: examine an existing table and propose repairs](table-doctor/recipe.md) | A table delivers less than expected, cells stay empty or "skipped", a chain does not run by itself, or a foreign table should be checked before enrollment. | [04](../modules/04-qualify-companies.md), [06](../modules/06-qualify-and-enrich-contacts.md), [08](../modules/08-enrollment.md) | `tabellen_doktor` |
+| [call-script-experiment](call-script-experiment/SKILL.md) | Measure which call script books meetings. | [10](../modules/10-measure-and-scale-winners.md) | `anruf_skript_experiment` |
+| [thought-leader-engagement](thought-leader-engagement/SKILL.md) | Turn your own reach into meetings, step by step. | [02](../modules/02-playbook-and-workspace-map.md), [03](../modules/03-find-sources.md), [06](../modules/06-qualify-and-enrich-contacts.md), [07](../modules/07-copy-and-sequence.md), [08](../modules/08-enrollment.md) | `thought_leader_engagement` |
 
 Overlaps with the hand written plays in [`skills/plays/`](../skills/plays/SKILL.md):
 `local-businesses-from-maps` ↔ [local-business-outreach](../skills/plays/local-business-outreach.md),

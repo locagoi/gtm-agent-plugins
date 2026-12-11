@@ -1,7 +1,7 @@
 ---
 name: linkedin-weekly-posts
 description: "Use when a workspace wants its own LinkedIn posts in its voice every week: ideas from knowledge and resonance, a post with evidence, an approval card per post, measured reactions. Not for engager outreach (own-post-engagers) or other people's profiles."
-source: "gtm-goat-catalog"
+source: "gtm-goat-catalog/linkedin-weekly-posts"
 source_version: 1
 owner: platform
 main_kpi: "Posts per week with evidence"
