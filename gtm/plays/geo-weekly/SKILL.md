@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Share of target prompts that name your brand or domain"
 efficiency_kpi: "Credits per measured prompt and pages per new mention"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "no new mention after MAX_FLAT_WEEKS weeks of new pages; check the cited sources again"
 evidence_level: hypothesis
 params:

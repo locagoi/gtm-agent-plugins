@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Meetings per positive reply"
 efficiency_kpi: "Hours from reply to approved draft"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "unsubscribes produce drafts in the dry run, or the error rate stays above MAX_ERROR_RATE"
 evidence_level: hypothesis
 params:

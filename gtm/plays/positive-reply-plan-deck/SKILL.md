@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Meetings per positive reply after the deck"
 efficiency_kpi: "Credits per plan and minutes from trigger to draft"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "the deck check fails twice for the same case, or credits per case reach MAX_CREDITS_PER_CASE"
 evidence_level: hypothesis
 params:

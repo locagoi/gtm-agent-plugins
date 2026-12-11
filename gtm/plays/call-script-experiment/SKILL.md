@@ -7,14 +7,14 @@ owner: platform
 main_kpi: "Meetings per reached call per script variant"
 efficiency_kpi: "Calls needed per decision"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "the disposition rate stays below MIN_DISPOSITION_RATE, or the sample size is not reachable within MAX_EXPERIMENT_WEEKS"
 evidence_level: hypothesis
 ---
 
 # Play: measure call scripts, which one books meetings
 
-Runs natively in GTM GOAT; with any agent via the GTM GOAT MCP (`get_play('anruf_skript_experiment')`). Start: [create a workspace](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=call-script-experiment), then connect your agent as described in the repo README.
+Runs natively in GTM GOAT (`get_play anruf_skript_experiment`); with any agent via the GTM GOAT MCP. Start: [create a workspace](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=call-script-experiment), then connect your agent as described in the repo README.
 
 **Use it when** you call leads (warm calls, hot calls, call cards) and want to know which script works: "which opener brings more meetings", "a feedback loop for the calls". Also when you only want to count the call funnel (calls, reached, interest, meeting).
 

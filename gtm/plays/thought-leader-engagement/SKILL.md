@@ -7,14 +7,14 @@ owner: platform
 main_kpi: "Meetings from engagers of your own posts"
 efficiency_kpi: "Credits per enrolled person"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "no ICP match among MIN_N engagers; post on a different topic first"
 evidence_level: hypothesis
 ---
 
 # Play: turn your own reach into meetings
 
-Runs natively in GTM GOAT; with any agent via the GTM GOAT MCP (`get_play('thought_leader_engagement')`). Start: [create a workspace](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=thought-leader-engagement), then connect your agent as described in the repo README.
+Runs natively in GTM GOAT (`get_play thought_leader_engagement`); with any agent via the GTM GOAT MCP. Start: [create a workspace](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=thought-leader-engagement), then connect your agent as described in the repo README.
 
 **Use it when** you post on LinkedIn yourself and want to reach the people who react to YOUR posts: "who likes and comments on my posts, and who of them is a customer?". The marker: it is about your OWN profile, not an audience search. A row here is a PERSON, never their employer. The parameterised version with gates and measurement is [own-post-engagers](../own-post-engagers/SKILL.md).
 

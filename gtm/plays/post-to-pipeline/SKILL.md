@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Positive replies per contacted person per channel and CTA arm"
 efficiency_kpi: "Credits per qualified person and minutes to finished draft"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "the positive rate per channel stays below the lower end of EXPECTED_RANGE after MIN_N contacts"
 evidence_level: hypothesis
 params:

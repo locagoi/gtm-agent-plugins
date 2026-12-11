@@ -33,7 +33,7 @@ The company table has rows; before anything expensive happens the ICP check deci
 
    Tools: `wissen_asset_get`, `workspace_table_add_column`
 
-3. **Prefilter cheaply, then check: pool data and imprint before research.** Free columns (pool company data, formulas) first and in front as a prefilter via run_condition: rows without domain or without fitting industry never reach the paid research column. Rows with fits=false do not continue; rows without evidence show "no reason found", never a raw error. Whoever explicitly chose the cheaper decision column sets min_confidence and on_error: { run_column: '<research_key>' } (only through workspace_table_add_column; when created through workspace_table_create, on_error is lost).
+3. **Prefilter cheaply, then check: pool data and imprint before research.** Columns without credit cost (pool company data, formulas) first and in front as a prefilter via run_condition: rows without domain or without fitting industry never reach the paid research column. Rows with fits=false do not continue; rows without evidence show "no reason found", never a raw error. Whoever explicitly chose the cheaper decision column sets min_confidence and on_error: { run_column: '<research_key>' } (only through workspace_table_add_column; when created through workspace_table_create, on_error is lost).
 
    Tools: `workspace_table_add_column`, `workspace_table_preflight`
 

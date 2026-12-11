@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Positive replies per contacted person per CTA arm"
 efficiency_kpi: "Credits per contacted person"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "the positive rate per arm stays below the lower end of EXPECTED_RANGE after MIN_N contacts per arm"
 evidence_level: hypothesis
 params:

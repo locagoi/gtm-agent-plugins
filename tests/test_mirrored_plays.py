@@ -28,8 +28,10 @@ class MirroredPlays(unittest.TestCase):
             self.assertRegex(head, r'\nsource_(version|hash): ', p)
             # KPI header either in frontmatter (catalog ports) or as a "## KPI" section (play library ports)
             if '\nmain_kpi: ' in head:
-                for key in ['efficiency_kpi', 'expected_range', 'min_n', 'stop_criterion', 'tools']:
+                for key in ['efficiency_kpi', 'expected_range', 'min_n', 'stop_criterion']:
                     self.assertIn(f'\n{key}: ', head, (p, key))
+                if '\nsource_version: ' in head:  # catalog skills declare their tools up front
+                    self.assertIn('\ntools: ', head, p)
                 self.assertIn('\nevidence_level: hypothesis\n', head, p)
             else:
                 for label in ['## KPI', 'Main KPI:', 'Efficiency KPI:', 'Expected range:', 'Minimum n:',

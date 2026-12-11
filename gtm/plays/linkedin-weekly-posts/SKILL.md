@@ -7,7 +7,7 @@ owner: platform
 main_kpi: "Posts per week with evidence"
 efficiency_kpi: "Reactions per post (median of 4 weeks against the 4 before)"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
-minimum_n: MIN_N
+min_n: MIN_N
 stop_criterion: "reactions per post fall for MAX_FLAT_WEEKS weeks in a row; change angle or format"
 evidence_level: hypothesis
 params:
