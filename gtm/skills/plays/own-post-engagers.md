@@ -1,7 +1,7 @@
 # Play: own-post engagers
 
 **Use when** someone on the team posts on LinkedIn and people react to it. Every reaction is a
-person who raised their hand in public — the warmest list you will ever get for free.
+person who raised their hand in public — the warmest list you will ever get, at no credit cost.
 
 **Shape:** watch one profile's posts → everyone who engaged becomes a lead → qualify →
 LinkedIn sequence that references the post they engaged with.
@@ -29,7 +29,7 @@ gtm call workspace_table_schedule_source --input '{
 }' --json
 ```
 
-It reads that one profile's **own posts** and returns everyone who engaged, as **leads**. Free
+It reads that one profile's **own posts** and returns everyone who engaged, as **leads**. No credit cost
 — it runs on the connected LinkedIn account, which is also the constraint: it consumes that
 account's action budget.
 

@@ -41,7 +41,7 @@ gtm call workspace_table_schedule_source --input '{
 ```
 
 `min_engagement` is the noise filter: a post nobody reacted to produces no useful engagers.
-Free, and it runs on the connected LinkedIn account — so its budget is the ceiling.
+No credit cost, and it runs on the connected LinkedIn account — so its budget is the ceiling.
 
 Returns **engaged companies plus leads**, not just posts.
 

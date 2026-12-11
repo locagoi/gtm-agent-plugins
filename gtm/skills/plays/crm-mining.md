@@ -64,7 +64,7 @@ answer, and the next revision is an argument with data rather than a matter of t
 Then the personas, from who actually signed — including the blocker role, which is usually
 missing from ICPs written in a workshop.
 
-## 4 — The free lookalike source
+## 4 — The lookalike source (no credit cost)
 
 Once the ICP exists, the cheapest sourcing there is:
 
@@ -74,7 +74,7 @@ gtm call workspace_table_add_source --input '{
 }' --json
 ```
 
-Free, and it runs on **your own** data — companies resembling the ones that converted. Start
+No credit cost, and it runs on **your own** data — companies resembling the ones that converted. Start
 here before paying for Maps or a lead database.
 
 ## 5 — Objections and questions are copy material
@@ -97,7 +97,7 @@ deals?" unanswerable. Give the classifier an enum.
 | ICP + personas as Wissen | every qualification column via `{{asset.icp}}` |
 | Winning triggers | the `signal` assets and the watches in `job-openings.md` |
 | Objections | sequence step 2 in `sequences/copy-patterns.md` |
-| Lookalikes | the `lookalike` source, free |
+| Lookalikes | the `lookalike` source, no credit cost |
 | Old lost deals | `lost-deal-reactivation.md` |
 
 ## The honest limit
