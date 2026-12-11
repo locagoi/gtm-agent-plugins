@@ -1,0 +1,20 @@
+{
+ "slug": "example-acme",
+ "title": "Example provider x Acme Inc. (invented data)",
+ "_note": "EXAMPLE with invented data. Acme Inc. and every company in the target list are invented. In a real deck the logo wall and the reference come from the workspace customer list and case studies (knowledge, get_similar_cases), the meeting link from sender_booking_link.",
+ "prospect": { "company": "Acme Inc. (invented)", "contact": "Doe", "sources": ["invented example data"] },
+ "kunden_begriffe": ["route plan", "area manager", "field sales"],
+ "slides": [
+  { "rolle": "titel", "module": "title", "kunde": "Acme Inc.", "satz": "A plan for a steady number of meetings with sales leaders in TARGET_INDUSTRY.", "foot": "Example provider x Acme" },
+  { "rolle": "blick", "module": "herausforderung_loesung", "quelle_intern": "example:invented", "title": "More meetings with sales leaders, without more headcount.",
+    "ausgangslage": "Most meetings come from referrals.", "ziel": "TARGET_MEETINGS_PER_MONTH meetings per month with sales leaders.",
+    "rows": [
+      { "herausforderung": "New customers only come from referrals.", "loesung": "We find companies with a current trigger.", "ergebnis": "New conversations every week." },
+      { "herausforderung": "Field sales has no time to prospect.", "loesung": "We reach out, your team runs the meetings.", "ergebnis": "Area managers sell instead of search." }
+    ] },
+  { "rolle": "wie", "module": "plattform", "quelle_intern": "template:plattform", "title": "One system finds, reaches out and learns.", "signale": ["New head of sales", "Expansion"], "kanaele": ["Email", "LinkedIn"], "crm": "Your CRM" },
+  { "rolle": "leadliste", "module": "leadliste", "quelle_intern": "example:invented", "title": "Companies that are hiring sales leaders right now.",
+    "rows": [ { "firma": "Example Corp (invented)", "anlass": "Hiring a head of sales", "datum": "YYYY-MM", "rolle": "Managing director", "einstieg": "Question about onboarding the new hire" } ] },
+  { "rolle": "next", "module": "next_steps", "title": "Next steps", "terminlink": "[MEETING LINK]", "registrieren": "https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=b2b-sales-skills&utm_content=positive-reply-plan-deck" }
+ ]
+}
