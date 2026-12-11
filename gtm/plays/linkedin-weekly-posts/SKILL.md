@@ -5,7 +5,7 @@ source: "gtm-goat-catalog/linkedin-weekly-posts"
 source_version: 1
 owner: platform
 main_kpi: "Posts per week with evidence"
-efficiency_kpi: "Reactions per post (median of 4 weeks against the 4 before)"
+efficiency_kpi: "Reactions per post (median of MEASURE_WINDOW_WEEKS weeks against the MEASURE_WINDOW_WEEKS before)"
 expected_range: "EXPECTED_RANGE (set from your own baseline)"
 min_n: MIN_N
 stop_criterion: "reactions per post fall for MAX_FLAT_WEEKS weeks in a row; change angle or format"
@@ -38,7 +38,7 @@ params:
     default: null
 tools: [wissen_asset_list, wissen_asset_get, list_memories, save_memory, linkedin_posts_list, linkedin_post_comments, linkedin_post_draft_list, linkedin_post_draft_create, linkedin_post_draft_update, linkedin_post_draft_get, linkedin_post_schedule]
 cost: "Draft and approval card cost no credits; reading your own posts (linkedin_posts_list) is a provider call through the connected account without credits."
-kpi: "Posts per week with evidence (target = posts_per_week) and reactions per post (median of the last 4 weeks against the 4 before)"
+kpi: "Posts per week with evidence (target = posts_per_week) and reactions per post (median of the last MEASURE_WINDOW_WEEKS weeks against the MEASURE_WINDOW_WEEKS before)"
 steps:
   - id: orient
     title: "Read voice, audience, evidence and lessons of previous weeks"
@@ -50,7 +50,7 @@ steps:
     title: "Read your last posts and their reactions"
     tools: [linkedin_posts_list, linkedin_post_comments, linkedin_post_draft_list]
     gate: "linkedin_posts_list for the profile returns the last posts with reaction_counter; open drafts from linkedin_post_draft_list are known"
-    check: "Note the three posts with the most reactions and their topics; no topic of the last 4 weeks is repeated"
+    check: "Note the three posts with the most reactions and their topics; no topic of the last MEASURE_WINDOW_WEEKS weeks is repeated"
     on_error: "No connected account: skip resonance (warning account_missing), create drafts anyway"
   - id: ideas
     title: "One idea per post: angle, evidence, hook"
@@ -94,7 +94,7 @@ Once a week `posts_per_week` posts of your own are created in the workspace's vo
 ## Steps
 
 1. **orient**: `wissen_asset_list` (icp, positioning, proof, messaging_angle), details via `wissen_asset_get`; `list_memories` for lessons of previous weeks.
-2. **resonance**: `linkedin_posts_list({profile, limit: 20})` on your own profile: topics and `reaction_counter` of the last posts. For the two strongest posts `linkedin_post_comments({post})` for the wording of the people who reacted. `linkedin_post_draft_list` shows open drafts.
+2. **resonance**: `linkedin_posts_list({profile, limit: LIST_LIMIT})` on your own profile: topics and `reaction_counter` of the last posts. For the two strongest posts `linkedin_post_comments({post})` for the wording of the people who reacted. `linkedin_post_draft_list` shows open drafts.
 3. **ideas**: per post an angle, a piece of evidence (asset name), a one line hook. Alternate formats: experience with a number, counter thesis, case in three steps, question to the audience.
 4. **write**: `linkedin_post_draft_create({text, dedupe_key})`. Hook in line 1, short paragraphs, evidence in the text, a question or a soft close at the end.
 5. **approval**: `linkedin_post_schedule({post_id, datetime})` at `posting_time`; this creates the owner card. `linkedin_post_draft_get` reads the status back.

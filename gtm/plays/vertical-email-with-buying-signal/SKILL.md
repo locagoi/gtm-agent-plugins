@@ -1,6 +1,6 @@
 ---
 name: vertical-email-with-buying-signal
-description: "Use when one clearly defined industry is addressed by email and there is a provable buying signal, a proven benefit and a reference: hard qualification, three personas, four emails. Not when only a signal without industry logic exists or LinkedIn is the channel."
+description: "Use when one clearly defined industry is addressed by email and there is a provable buying signal, a proven benefit and a reference: hard qualification, three personas, a short email sequence per persona. Not when only a signal without industry logic exists or LinkedIn is the channel."
 source: "gtm-goat-catalog/vertikale-email-mit-kaufsignal"
 source_version: 1
 main_kpi: "Positive replies per contacted person, per cohort"
@@ -36,7 +36,7 @@ params:
     source: "wissen:proof"
   - name: emails_per_persona
     description: "Emails per persona"
-    default: 4
+    default: EMAILS_PER_PERSONA
     source: null
   - name: spacing_days
     description: "Days between the emails. Set from your own data."
@@ -63,22 +63,22 @@ steps:
     title: "Source companies of the vertical, take the buying signal along"
     tools: [workspace_table_create, workspace_table_add_source, workspace_table_run_source, list_runs, list_company_buying_signals]
     gate: "list_runs shows more than 0 companies; the signal column is filled for a meaningful share"
-    check: "Read 10 companies: all in the industry, the signal is real and recent"
-    on_error: "The signal returns almost nothing: treat it as a bonus, not as the only source (see the counter finding)"
+    check: "Read SAMPLE_ROWS companies: all in the industry, the signal is real and recent"
+    on_error: "The signal returns almost nothing: treat it as a bonus, not as the only source"
   - id: hard_qualification
     title: "Hard qualification as a gate"
     tools: [workspace_table_add_column, workspace_table_dependencies, workspace_table_preflight, workspace_table_run_column, workspace_table_get]
-    gate: "Dry run on 10 rows, then live with max_credits; scalar gate column \"true\"/\"false\""
-    check: "Read 5 true and 5 false companies: every hard criterion is evidenced in the reason"
+    gate: "Dry run on SAMPLE_ROWS rows, then live with max_credits; scalar gate column \"true\"/\"false\""
+    check: "Read CHECK_ROWS true and CHECK_ROWS false companies: every hard criterion is evidenced in the reason"
     on_error: "Criterion not checkable (no data) → company false, do not guess"
   - id: people
     title: "Find three personas per qualified company and validate emails"
     tools: [wissen_asset_create, find_leads_at_company, workspace_table_add_column, workspace_table_run_column, validate_email]
     gate: "At least 1 person with a valid email per company; invalid or uncertain catch all drop out"
-    check: "Read 10 people: role matches the persona, formal salutation with last name correct"
+    check: "Read SAMPLE_ROWS people: role matches the persona, formal salutation with last name correct"
     on_error: "No person found → the company stays without enrollment; never write to generic info@ addresses"
   - id: copy
-    title: "Four emails per persona: signal reference → proven benefit → reference or case study → close"
+    title: "EMAILS_PER_PERSONA emails per persona, for example: signal reference → proven benefit → reference or case study → close"
     tools: [create_sequence, update_sequence, get_sequence, preview_sequence_for_lead, list_senders]
     gate: "Sequence with stop_on_reply true, release_mode per workspace stance (default auto), sender assigned; its own angle per persona"
     check: "preview_sequence_for_lead for 2 people per persona: formal, signal correct, no empty {{cell.*}} slots"
@@ -115,25 +115,25 @@ Modules used, in order (the how lives in the module; this play adds only its own
 4. [04-qualify-companies](../../modules/04-qualify-companies.md): hard qualification as a gate
 5. [05-find-and-link-contacts](../../modules/05-find-and-link-contacts.md): three personas per company
 6. [06-qualify-and-enrich-contacts](../../modules/06-qualify-and-enrich-contacts.md): email validation
-7. [07-copy-and-sequence](../../modules/07-copy-and-sequence.md): four emails per persona
+7. [07-copy-and-sequence](../../modules/07-copy-and-sequence.md): EMAILS_PER_PERSONA emails per persona
 8. [08-enrollment](../../modules/08-enrollment.md): small batch, approval per stance
 9. [10-measure-and-scale-winners](../../modules/10-measure-and-scale-winners.md): cohort measurement and depletion
 
 ## Purpose
 
 **One** industry, a **real** buying signal, a **hard** qualification, three roles per company
-and four emails carrying a proven benefit and a reference. The play is the parametrised
+and a short email sequence carrying a proven benefit and a reference. The play is the parametrised
 version of the modules above with the settings that make the difference, plus the warning that
 a list is depleted after some weeks.
 
 ## What this play adds to the modules
 
 - **Signal inside the logic.** `list_company_buying_signals` feeds a column, not the only filter.
-  A hiring signal on its own (role → person → email), without industry logic, hard
-  qualification and a proven benefit, tends to bring very few replies.
+  Hypothesis: a hiring signal on its own (role → person → email), without industry logic, hard
+  qualification and a proven benefit, brings few replies. Test it against your own baseline.
 - **Hard criteria pattern.** Minimum size AND a detected system or roles open in the affected
   department. A criterion without data means false.
-- **Copy shape.** One sequence per persona, `emails_per_persona` steps with `spacing_days`:
+- **Copy shape.** One sequence per persona, `emails_per_persona` steps with `spacing_days`, for example with four steps:
   email 1 signal reference and problem, email 2 the proven benefit with its number, email 3 the
   reference or case study offered as a magnet ("May I send you the case study?"), email 4 a short
   close. Formal salutation with last name, no links in email 1. `update_sequence({stop_on_reply: true})`.
@@ -151,7 +151,7 @@ a list is depleted after some weeks.
 - Use informal address.
 - Keep a depleted cohort running because it once worked.
 
-Replies: sending or approval follows the workspace stance (see the reply handling module).
+Replies: sending or approval follows the workspace stance (see [module 09](../../modules/09-reply-handling.md)).
 
 ## Example
 
@@ -159,7 +159,7 @@ Replies: sending or approval follows the workspace stance (see the reply handlin
 "open roles for accounting staff recently" (part of the logic: the staff shortage hits exactly
 the process the offer relieves), benefit with a number from `wissen:offer`, reference from
 `wissen:proof`. Source → signal column → hard qualification dry run then live → three personas
-(partner, office lead, payroll lead) → validated emails → three sequences of four emails, email
+(partner, office lead, payroll lead) → validated emails → three sequences of EMAILS_PER_PERSONA emails, email
 3 offers the case study → first batch → preview → approval → first read after the minimum days,
 cohort verdict after the runtime.
 

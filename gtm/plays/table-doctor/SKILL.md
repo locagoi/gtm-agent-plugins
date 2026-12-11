@@ -138,9 +138,9 @@ changes what future runs do, send and cost.
 
 ## Example
 
-Human: "The table *Acme hiring SaaS* hardly enrolls anyone."
+Human: "The table *Acme roofers north* hardly enrolls anyone."
 
-1. `workspace_tables_list({ name: 'Acme hiring' })` → `Acme hiring SaaS` (id `t_123`).
+1. `workspace_tables_list({ name: 'Acme roofers' })` → `Acme roofers north` (id `t_123`).
    `workspace_table_get({ table: "t_123", include: ["config"], limit: 3 })` →
    source → `email` (formula) → `salutation` (AI, smallest tier) → `enroll`
    (gate `salutation is_not_empty`).

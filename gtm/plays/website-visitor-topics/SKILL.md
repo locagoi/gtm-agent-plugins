@@ -44,8 +44,8 @@ steps:
   - id: table
     title: "Company table with the visit topic per company (which pages), company gate"
     tools: [workspace_table_create, workspace_table_add_row, workspace_table_add_column, workspace_table_dependencies, workspace_table_preflight, workspace_table_run_column, workspace_table_get]
-    gate: "Per row domain + visited pages or topic; gate column true or false against the ICP; dry run on 10 rows"
-    check: "Read all 10 sample rows against the criteria (even if all are true or all false); competitors and own partners are false"
+    gate: "Per row domain + visited pages or topic; gate column true or false against the ICP; dry run on SAMPLE_ROWS rows"
+    check: "Read all SAMPLE_ROWS sample rows against the criteria (even if all are true or all false); competitors and own partners are false"
     on_error: "Gate never fires: a formula column on the score and gate on it"
   - id: decision_maker
     title: "Find the decision maker per gate=true company, email only for the person"

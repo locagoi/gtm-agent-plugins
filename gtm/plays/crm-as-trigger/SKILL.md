@@ -27,7 +27,7 @@ The user wants something to happen as soon as a record appears in the CRM: "enri
 
 This play combines:
 
-- [Module 9: React to an event automatically](../../modules/09-reply-handling.md)
+- [Module 9: reply handling and event workflows](../../modules/09-reply-handling.md)
 - Shared step: [Orient before creating anything](../../modules/_shared-steps.md#orient)
 - Shared step: [Learn from what exists: templates and running tables first](../../modules/_shared-steps.md#learn)
 

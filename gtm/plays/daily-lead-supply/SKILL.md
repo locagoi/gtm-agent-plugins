@@ -22,7 +22,7 @@ params:
     default: null
     source: "wissen:icp"
   - name: winner_threshold
-    description: "A playbook counts as working below this many messages per positive reply (30 days). Set from your own data."
+    description: "A playbook counts as working below this many messages per positive reply (WINNER_WINDOW_DAYS days). Set from your own data."
     default: MAX_MESSAGES_PER_POSITIVE
   - name: max_credits_per_lead
     description: "Stop a source as soon as it costs more credits per enrollable lead. Set from your own data."
@@ -49,7 +49,7 @@ steps:
   - id: pick_winners
     title: "Find the working playbooks and their tables"
     tools: [get_reply_rate_breakdown, get_campaign_stats, wissen_asset_list, wissen_asset_get, playbook_tables_list, workspace_tables_list]
-    gate: "Every chosen playbook is below winner_threshold messages per positive (30 days, n named), is not on the exclusion list and has exactly one table with an enroll column into an active sequence that get_campaign_stats lists neither as stalled nor as unavailable"
+    gate: "Every chosen playbook is below winner_threshold messages per positive (WINNER_WINDOW_DAYS days, n named), is not on the exclusion list and has exactly one table with an enroll column into an active sequence that get_campaign_stats lists neither as stalled nor as unavailable"
     check: "List playbook → table → sequence with messages per positive and n; priorities taken from the ICP asset; no warned segment included"
     on_error: "No playbook meets the threshold: take the one with the best rate at sufficient n and say so in the report; without any n attach nothing"
   - id: check_cascade
@@ -124,7 +124,7 @@ capacity) comes from Wissen assets and the agent configuration, never from this 
    approximate the slots already bound tomorrow. Gap = capacity minus bound slots. Read the
    buffer per sequence from the last run of the supply watcher (`list_runs`, `get_job_status`)
    instead of computing it.
-2. **Pick winners.** `get_reply_rate_breakdown({ group_by: "playbook", days: 30 })` gives
+2. **Pick winners.** `get_reply_rate_breakdown({ group_by: "playbook", days: MEASURE_WINDOW_DAYS })` gives
    messages per positive and n. Working = below `winner_threshold`. Priorities and exclusions:
    `wissen_asset_list({ type: "icp" })`, `wissen_asset_get`. Then `playbook_tables_list` gives
    the table with the enroll column into the playbook's active sequence. If that sequence (or
@@ -187,10 +187,10 @@ invented.
    counts); email `daily_limit` null → parameter `email_daily_capacity` 500 (source: agent
    configuration). `get_campaign_stats({ by_sequence: true, days: 7 })` → last workday 350
    emails, 30 LinkedIn → gap email 150, LinkedIn 40.
-2. `get_reply_rate_breakdown({ group_by: "playbook", days: 30 })` → playbook A below the
+2. `get_reply_rate_breakdown({ group_by: "playbook", days: MEASURE_WINDOW_DAYS })` → playbook A below the
    threshold with enough n, playbook B above it → only A. `playbook_tables_list` → table
-   "A pool arm" with `enroll_email`.
-3. `workspace_table_preflight` → no blocker; `run_health` → `email_find` 10 % failed,
+   "Region north" with `enroll_email`.
+3. `workspace_table_preflight` → no blocker; `run_health` → `email_find` a few failed,
    `enroll_email` 0 stuck. Gates present.
 4. `workspace_table_add_source({ table, source: "lookalike", preview: true, lookalike_config: { playbook_id } })`
    → 200 companies, 150 expected enrollable, credits per lead below the cap.
@@ -199,7 +199,7 @@ invented.
 6. End of run: `get_job_status` → 195 rows; `run_health` → 140 through to `enroll_email`;
    `get_cost_summary` → credits per lead below the cap.
 7. Card: "Tomorrow email 500 / LinkedIn 70 open · 140 new up to enroll · fill rate email
-   93 %, best source lookalike".
+   above target, best source lookalike".
 
 ## Done when
 

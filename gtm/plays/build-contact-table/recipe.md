@@ -1,6 +1,6 @@
 ---
 name: build-contact-table-recipe
-description: "A table should turn a target group into contactable people, for example \"TARGET_COMPANIES companies in your region with a hiring signal, decision makers with email, enroll them\". The recipe has fixed gates; every step has a check before the next one costs money. Also the default path for \"find N companies\": company gate and contacts in the same pass; enrollment only on request, into a sequence with manual release."
+description: "A table should turn a target group into contactable people, for example \"TARGET_COMPANIES companies in your region with a new location signal, decision makers with email, enroll them\". The recipe has fixed gates; every step has a check before the next one costs money. Also the default path for \"find N companies\": company gate and contacts in the same pass; enrollment only on request, into a sequence with manual release."
 source: "gtm-goat-plays/tabelle_sauber_bauen"
 source_hash: "ad3278f95e0b"
 ---
@@ -12,7 +12,7 @@ Start: [create a GTM GOAT workspace](https://app.cegtec.net/register?utm_source=
 
 ## When to use
 
-A table should turn a target group into contactable people, for example "TARGET_COMPANIES companies in your region with a hiring signal, decision makers with email, enroll them". The recipe has fixed gates; every step has a check before the next one costs money. Also the default path for "find N companies": company gate and contacts in the same pass; enrollment only on request, into a sequence with manual release.
+A table should turn a target group into contactable people, for example "TARGET_COMPANIES companies in your region with a new location signal, decision makers with email, enroll them". The recipe has fixed gates; every step has a check before the next one costs money. Also the default path for "find N companies": company gate and contacts in the same pass; enrollment only on request, into a sequence with manual release.
 
 ## KPI
 

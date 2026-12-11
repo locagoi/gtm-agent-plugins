@@ -39,8 +39,8 @@ params:
     description: "Wait between acceptance and question, and between question and CTA"
     default: WAIT_DAYS
   - name: cta_variants
-    description: "Two soft CTAs (lead magnet and curiosity), split evenly"
-    default: ["May I send you my playbook for more meetings with decision makers?", "May I send you the latest on <topic>?"]
+    description: "Two soft CTAs (lead magnet and curiosity), split evenly. The defaults are example patterns: fill the angle brackets from your offer"
+    default: ["May I send you <your playbook or guide> for <outcome>?", "May I send you the latest on <topic>?"]
     source: "wissen:offer"
   - name: max_credits
     description: "Cost cap per paid column run"
@@ -65,13 +65,13 @@ steps:
     title: "Run the profile source ONCE by hand, then set the cadence"
     tools: [workspace_table_add_source, workspace_table_run_source, list_runs, workspace_table_schedule_source]
     gate: "list_runs shows the number of new rows for the source run (0 means warning source_empty); workspace_table_schedule_source runs anyway"
-    check: "Read 10 rows: real people with position and company, no duplicates, not your own team"
+    check: "Read SAMPLE_ROWS rows: real people with position and company, no duplicates, not your own team"
     on_error: "Warning source_empty: check the posts (are there new posts of your own?), set the cadence anyway, warning in the result"
   - id: qualify
     title: "Qualification with threshold and competitor filter, then a scalar gate column"
     tools: [workspace_table_add_column, workspace_table_dependencies, workspace_table_preflight, workspace_table_run_column]
-    gate: "Dry run on 10 rows; the gate column returns only \"true\" or \"false\"; the share of true is plausible (not none, not all)"
-    check: "Read 5 true and 5 false rows: competitors are all false, a score at or above min_qualification_score only for ICP matches"
+    gate: "Dry run on SAMPLE_ROWS rows; the gate column returns only \"true\" or \"false\"; the share of true is plausible (not none, not all)"
+    check: "Read CHECK_ROWS true and CHECK_ROWS false rows: competitors are all false, a score at or above min_qualification_score only for ICP matches"
     on_error: "A gate on JSON via contains never matches: create a formula column for the field and gate on it with equals"
   - id: sequence
     title: "Sequence: invitation without a pitch, conversation question, soft CTA in an A/B test"
@@ -127,7 +127,7 @@ People who react to your **own** LinkedIn posts are the warmest cold outreach th
 5. **sequence**: `create_sequence` (channel linkedin, graph): `no_message_in_thread`, `already_connected`, invitation (no pitch, below MAX_INVITE_CHARS characters), `connection_accepted within_days: MAX_ACCEPT_WINDOW_DAYS`, wait WAIT_DAYS, thanks and conversation question (variants `ctrl` and `question`, split evenly), wait WAIT_DAYS, CTA with two **arms** (`arms`, split evenly, one messaging angle from the knowledge per arm), stop. Then `update_sequence({stop_on_reply: true})` (release_mode follows the workspace stance).
 6. **enroll**: read `list_blacklist`, `enroll_preflight(lead_ids, playbook_id)`. Enroll column as the last column, `run_condition` on `gate equals "true"`, without auto_run. First batch of at most MAX_FIRST_BATCH people, `workspace_table_run_column({table, column_key, max_credits})`.
 7. **approval**: show `preview_sequence_for_lead(sequence_id, lead_id)` for every person in the batch. If the workspace stance requires approval, only after the human's yes `release_sequence_leads(sequence_id, lead_ids)`; otherwise per stance.
-8. **measure**: after the wait `get_reply_rate_breakdown(group_by: "variant", sequence_id, days: 30)` and `get_campaign_stats(days: 30)`. A winning arm only with non overlapping 95 % intervals.
+8. **measure**: after the wait `get_reply_rate_breakdown(group_by: "variant", sequence_id, days: MEASURE_WINDOW_DAYS)` and `get_campaign_stats(days: MEASURE_WINDOW_DAYS)`. A winning arm only with non overlapping confidence intervals at CONFIDENCE_LEVEL.
 
 ## Never
 
@@ -144,12 +144,12 @@ People who react to your **own** LinkedIn posts are the warmest cold outreach th
 
 ## Example
 
-Workspace with the connected account of Acme's managing director, ICP "B2B service providers, small to mid size".
+Workspace with the connected account of Acme's managing director, ICP "roofing businesses, small to mid size".
 
-1. `apply_template({kind: "playbook", slug: "eigene-posts-engager-vernetzung", inputs: {...}})`; the keys of `inputs` come from `list_templates`; values are strings (competitors for example `"lead agency, SDR as a service"`).
+1. `apply_template({kind: "playbook", slug: "eigene-posts-engager-vernetzung", inputs: {...}})`; the keys of `inputs` come from `list_templates`; values are strings (competitors as a generic pattern, for example `"an agency, an outsourced SDR team"`).
 2. `workspace_table_run_source({table_id, source_id})`, then `list_runs` reports the new rows. `workspace_table_schedule_source({table: "<table>", source_id, cadence: SOURCE_CADENCE})`.
-3. Qualification dry run on 10 rows, then live with `max_credits`; part of the rows end on `gate = "true"`.
-4. Sequence: invitation "Dear Mr Doe, I would be glad to connect." After the wait the question "...does that run mostly through referrals or through active outreach for you?" After the next wait CTA arm A "May I send you my playbook for more meetings with decision makers?" and arm B a curiosity CTA.
+3. Qualification dry run on SAMPLE_ROWS rows, then live with `max_credits`; part of the rows end on `gate = "true"`.
+4. Sequence: invitation "Dear Mr Doe, I would be glad to connect." After the wait a curiosity question. Example pattern: "...does <the outcome> come mostly through referrals or through active outreach for you?" After the next wait CTA arm A, example pattern: "May I send you <your playbook or guide> for <outcome>?", and arm B a curiosity CTA.
 5. The first batch is enrolled (paused); a human sees the previews and approves most of them.
 6. After the wait both arms are far below MIN_CONTACTS_PER_ARM: **unclear, extend**.
 
@@ -163,4 +163,4 @@ Workspace with the connected account of Acme's managing director, ICP "B2B servi
 
 ## Evidence
 
-Evidence level: hypothesis. No workspace numbers, names or industries are published here; what works in your workspace is measured by the KPI above. Transferable lesson: the rate depends on the reach of your own profile and drops in later cohorts; which CTA arm wins can only be decided with enough positive replies per arm.
+Evidence level: hypothesis. No workspace numbers, names or industries are published here; what works in your workspace is measured by the KPI above. Hypothesis: the rate depends on the reach of your own profile and may drop in later cohorts; which CTA arm wins can only be decided with enough positive replies per arm.

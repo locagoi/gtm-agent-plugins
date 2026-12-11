@@ -5,7 +5,7 @@ source: "gtm-goat-plays/event_to_action"
 source_hash: "6908d5b60892"
 ---
 
-# Module 9: React to an event automatically
+# Module 9: reply handling and event workflows
 
 Runs natively in GTM GOAT (`get_play event_to_action`); with any agent via the GTM GOAT MCP.
 Start: [create a GTM GOAT workspace](https://app.cegtec.net/register?utm_source=github&utm_medium=repo&utm_campaign=gtm-outbound-skills&utm_content=event_to_action), then connect your agent as the [repo README](../../README.md) describes.
@@ -18,8 +18,8 @@ The user describes a trigger instead of a set: "when a meeting is booked...", "w
 
 ## KPI
 
-- Main KPI: replies handled by the workflow within the agreed time.
-- Efficiency KPI: manual touches per handled reply.
+- Main KPI: events (replies, bookings, signals, new records) processed by the workflow within TARGET_RESPONSE_TIME.
+- Efficiency KPI: manual touches per processed event.
 - Expected range: EXPECTED_RANGE, set from your own baseline; no benchmark here.
 - Minimum n: MIN_N events before you judge.
 - Stop criterion: stop or rework when the main KPI stays below STOP_THRESHOLD after MIN_N, or when the efficiency KPI exceeds MAX_COST.

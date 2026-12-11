@@ -115,10 +115,10 @@ Once a week it is measured in how many target prompts an AI search names the wor
 
 Workspace "Acme" (domain acme.example.com), prompt_count and pages_per_week set.
 
-1. Target prompts from ICP and offer, for example "Which providers automate cold outreach for B2B service firms?".
+1. Target prompts from ICP and offer, for example "Which suppliers deliver roofing material straight to the job site?".
 2. Measurement: named in some answers this week, fewer last week.
-3. Top gap: "alternative to manual lead research"; a comparison article is cited.
-4. One page draft "Automating lead research: comparison and process" with a proof asset as evidence.
+3. Top gap: "alternative to picking up material at the wholesaler"; a comparison article is cited.
+4. One page draft "Job site delivery for roofers: comparison and process" with a proof asset as evidence.
 5. The owner approves, the website tool creates the page as a draft; lesson stored.
 
 ## Done when

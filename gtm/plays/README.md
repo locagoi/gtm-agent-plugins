@@ -2,7 +2,7 @@
 
 Each play composes the [modules](../modules/) in a fixed order and adds only its own gates,
 parameters and KPI header. The source name and version refer to the play in the GTM GOAT
-catalog; a weekly mirror run compares versions and updates this folder.
+catalog. The vendor mirrors this folder from the product catalog.
 
 | Play | What it does | Source name | Version |
 |---|---|---|---|

@@ -49,12 +49,24 @@ class MirroredPlays(unittest.TestCase):
             for name in links:
                 self.assertIn(name, MODULES, (p, name))
 
+    def mirrored_files(self):
+        files = sorted(PLAYS.glob('**/*.md')) + sorted(PLAYS.glob('**/*.json')) + sorted((ROOT / 'modules').glob('*.md'))
+        self.assertTrue(files)
+        return files
+
     def test_no_ids_paths_secrets_or_banned_words(self):
-        for p in self.plays():
+        for p in self.mirrored_files():
             text = p.read_text()
             self.assertIsNone(UUID.search(text), p)
             self.assertNotRegex(text, r'/home/|~/projects|mcp_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9]{20,}|mcp__gtm-', p)
             self.assertNotRegex(text.lower(), r'\bfree\b|kostenlos|gratis', p)
+
+    def test_no_concrete_cost_or_rate_numbers(self):
+        # measured rates and credit prices belong in your own data, not in mirrored text
+        banned = re.compile(r'\b\d+(?:[.,]\d+)? ?(?:credits?|Cr)\b|\b\d+(?:[.,]\d+)? ?%', re.I)
+        for p in self.mirrored_files():
+            for i, line in enumerate(p.read_text().splitlines(), 1):
+                self.assertIsNone(banned.search(line), (p, i, line))
 
 
 if __name__ == '__main__':

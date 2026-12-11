@@ -61,13 +61,13 @@ steps:
     title: "Two sources: your own posts (profile_posts) plus topic posts by creators in your ICP (social_listening)"
     tools: [list_integrations, connect_integration, workspace_table_add_source, workspace_table_run_source, list_runs, workspace_table_schedule_source]
     gate: "list_runs shows the number of new rows per source (0 means warning source_empty in the result); the cadence is set anyway"
-    check: "Read 10 rows: real people with position and company, not your own team, no duplicates"
+    check: "Read SAMPLE_ROWS rows: real people with position and company, not your own team, no duplicates"
     on_error: "No LinkedIn data account connected: put the connect_integration link in the result, leave the sources parked and build the remaining steps ANYWAY"
   - id: qualify
     title: "Gate: ICP, persona, region and no competitor, as a scalar gate column"
     tools: [workspace_table_add_column, workspace_table_dependencies, workspace_table_preflight, workspace_table_run_column]
-    gate: "Dry run on 10 rows, the gate returns only \"true\" or \"false\"; every decision is justifiable against ICP, persona, region and competitors (the share of true is information in the result, not a gate)"
-    check: "Read all 10 sample rows against the criteria (also when all are true or all false); people outside the region are false"
+    gate: "Dry run on SAMPLE_ROWS rows, the gate returns only \"true\" or \"false\"; every decision is justifiable against ICP, persona, region and competitors (the share of true is information in the result, not a gate)"
+    check: "Read all SAMPLE_ROWS sample rows against the criteria (also when all are true or all false); people outside the region are false"
     on_error: "The gate never matches: formula column on the score and gate on it with equals"
   - id: email
     title: "Search an email address only for gate=true (person first, never a role address as a substitute)"
@@ -126,7 +126,7 @@ Email marketing rules differ by country. In Germany, for example, email advertis
 1. **understand**: `wissen_asset_list` (icp, persona, offer). If something is missing: `research_company` on your own domain, then `wissen_asset_create` for ICP, persona, offer. Derive the topic terms and the lead magnet proposal from the offer.
 2. **template**: `apply_template({kind: "playbook", slug: "eigene-posts-engager-vernetzung", inputs: {...}})` (keys per `list_templates`). Everything arrives paused.
 3. **sources**: `list_integrations`: is a LinkedIn data account connected? Then `workspace_table_add_source` with `profile_posts` (your profile) and `social_listening` (topic terms, posts in the ICP, reactors). Run each source ONCE with `workspace_table_run_source`, check `list_runs`, then `workspace_table_schedule_source`. Without an account: put the `connect_integration` link in the result, keep the sources parked, keep building.
-4. **qualify**: qualification column against ICP, persona and region (platform scale), competitors always false, a formula column `gate` from it. Preflight, dry run on 10 rows, then live.
+4. **qualify**: qualification column against ICP, persona and region (platform scale), competitors always false, a formula column `gate` from it. Preflight, dry run on SAMPLE_ROWS rows, then live.
 5. **email**: email search only with `run_condition` `gate equals "true"`. Person first; a role mailbox is no substitute for the person.
 6. **sequence**: LinkedIn: `no_message_in_thread`, invitation without a pitch, `connection_accepted`, wait, conversation question, wait, soft CTA (two arms split evenly). Email arm for people with an address: refer to the topic of the post, never "you liked my post" as the hook, CTA = magnet proposal. `update_sequence({stop_on_reply: true})` (release_mode follows the workspace stance).
 7. **replies**: `apply_template({kind: "workflow", slug: "reply-triage"})` if not present.
@@ -145,9 +145,9 @@ Email marketing rules differ by country. In Germany, for example, email advertis
 
 ## Example
 
-Input: "Acme automates outbound for B2B software companies, acme.example.com."
+Input: "Acme sells roof insulation to roofing businesses, acme.example.com."
 
-1. ICP "B2B software, small to mid size", persona "managing director, head of sales", topics "outbound, sales automation, pipeline", magnet "outbound playbook", all stored as assumptions.
+1. ICP "roofing businesses, small to mid size", persona "owner, operations lead", topics "roof renovation, energy efficiency, insulation", magnet "renovation checklist", all stored as assumptions.
 2. Template installed; sources own posts plus topic posts; the first run returns people.
 3. Gate: part of them true (region and persona fit), emails found for some (cost per preflight).
 4. LinkedIn plus email sequence as a draft, reply-triage installed.

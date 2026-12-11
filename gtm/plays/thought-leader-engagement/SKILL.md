@@ -27,11 +27,11 @@ This play composes these modules, in order:
 - [06-qualify-and-enrich-contacts](../../modules/06-qualify-and-enrich-contacts.md)
 - [07-copy-and-sequence](../../modules/07-copy-and-sequence.md)
 - [08-enrollment](../../modules/08-enrollment.md)
+- Shared step: [Orient before creating anything](../../modules/_shared-steps.md#orient)
 
 ## Steps
 
-1. **Orient before anything is created.** Tools: `get_setup_status`, `workspace_schema_get`, `workspace_capabilities`.
-   Table IDs, column keys and connected integrations cannot be guessed. Whoever guesses them creates duplicates or calls a module that is not connected in this workspace. Check: target table (or the decision to create one), connected sources and enrichments and the playbook with its channels are named with real IDs from the answers.
+1. **Orient before anything is created.** See the shared step [Orient before creating anything](../../modules/_shared-steps.md#orient).
 2. **Fast path: install the finished template instead of building step by step.** Tools: `list_templates`, `apply_template`.
    For "connect and start a conversation" the whole recipe exists as a platform template: `apply_template(kind: playbook, slug: eigene-posts-engager-vernetzung)`. It creates table, parked source, classification and sequence and wires them; the sender is your OWN LinkedIn account, everything arrives paused. The following steps apply when the goal differs (for example meetings instead of exchange).
 3. **Create the table with `entity_binding: lead`: the person IS the lead.** Tools: `workspace_table_create`.

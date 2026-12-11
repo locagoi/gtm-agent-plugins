@@ -67,7 +67,7 @@ The user wants not ONE step but the motion: "build my GTM", "set everything up",
 
   Tools: `workspace_table_add_column`, `update_sequence`, `workspace_table_run_column`
 
-- **[Module 9: attach workflows (reply to meeting, deliverability)](09-reply-handling.md).** What happens after the reply does not belong in the sequence: a workflow reacts to the event and can branch, check, book. Without it replies sit in the inbox and the run ends at sending.
+- **[Module 9: reply handling and event workflows](09-reply-handling.md).** What happens after the reply does not belong in the sequence: a workflow reacts to the event and can branch, check, book. Without it replies sit in the inbox and the run ends at sending.
 
   Tools: `list_templates`, `install_workflow_template`, `create_workflow`, `run_workflow`
 
@@ -88,4 +88,15 @@ Steps shared by several modules and plays live once in [_shared-steps.md](_share
 
 ## Source and sync
 
-Each file carries `source` (the play id in GTM GOAT) and `source_hash` in its front matter. To recompute the hash: take the play array of the product source as text, split into lines; for the line `    id: '<id>',` walk up to the nearest line that is exactly `  {` and down to the nearest line that is exactly `  },`; join those lines with a newline (both bounds included), encode as UTF-8, compute SHA-256, keep the first 12 hex characters. A file whose `source_hash` differs from the current hash is out of date and gets ported again.
+Each file carries `source` (the play id in GTM GOAT) and `source_hash` in its front matter. `source` and `source_hash` are maintained by the vendor's mirror.
+
+## Placeholders
+
+Numbers that depend on your market are placeholders, never defaults copied from someone else:
+
+- `SAMPLE_ROWS`, `CHECK_ROWS`: rows in a test sample and rows read per outcome before a whole column runs.
+- `MEASURE_WINDOW_DAYS`, `MEASURE_WINDOW_WEEKS`, `WINNER_WINDOW_DAYS`: windows for measuring and for calling a winner.
+- `EMAILS_PER_PERSONA`, `LIST_LIMIT`, `MAX_FIRST_BATCH`: sequence length, list size, first enrolled batch.
+- `MIN_*`, `MAX_*`, `TARGET_*`, `EXPECTED_RANGE`: thresholds, caps, targets and ranges.
+
+Set them from your own baseline or a published benchmark you can cite.

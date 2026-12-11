@@ -49,12 +49,12 @@ steps:
     title: "Attach the Google Maps source (scraping) with trade + region and run it ONCE"
     tools: [workspace_table_add_source, workspace_table_run_source, list_runs]
     gate: "list_runs shows more than 0 new businesses with website or phone"
-    check: "Read 10 rows: real businesses of the trade in the place, no chains or branches without their own owner, no duplicates"
+    check: "Read SAMPLE_ROWS rows: real businesses of the trade in the place, no chains or branches without their own owner, no duplicates"
     on_error: "0 hits: generalise the term (synonym) or take a neighbouring place, once; then report it in the result"
   - id: owner
     title: "Website and imprint → owner or managing director as a person; email only for the person"
     tools: [workspace_table_add_column, workspace_table_dependencies, workspace_table_preflight, workspace_table_run_column]
-    gate: "Dry run on 10 rows; the owner column returns names of people, not company names"
+    gate: "Dry run on SAMPLE_ROWS rows; the owner column returns names of people, not company names"
     check: "Sample: the name appears in the imprint; a role mailbox (info@, contact@) is NOT a substitute for the person"
     on_error: "No owner in the imprint: the row stays without email, do not guess"
   - id: sequence

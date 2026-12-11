@@ -219,8 +219,8 @@ reactions), which the agent installs rather than rebuilds. And **nineteen house 
 structured data** via `get_play(id)`, including `full_gtm_chain`: the whole path from the
 customer's own data to a scaled winner, in ten callable modules.
 
-Every play carries the cost gate that matters: contact enrichment costs up to 25 credits a row
-against 2 for qualification, so qualification always runs first and the expensive column is
+Every play carries the cost gate that matters: contact enrichment costs a multiple of
+qualification per row, so qualification always runs first and the expensive column is
 gated on its verdict.
 
 ## Modules and plays (mirrored from GTM GOAT)

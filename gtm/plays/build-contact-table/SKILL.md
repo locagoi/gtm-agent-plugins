@@ -51,7 +51,7 @@ steps:
     title: "Pool first: lookalike audience with pool contacts for the persona"
     tools: [workspace_table_create, workspace_table_add_source, list_runs, workspace_table_get]
     gate: "The lookalike preview (preview: true) names the expected number of companies and contacts; the run finished with more than 0 rows"
-    check: "Read 10 company and 10 contact rows: industry, region and size match the ICP, role matches the persona; no duplicate domain"
+    check: "Read SAMPLE_ROWS company and SAMPLE_ROWS contact rows: industry, region and size match the ICP, role matches the persona; no duplicate domain"
     on_error: "Preview empty or off target: fix audience, seeds or filters; NO live source yet"
   - id: enough_hits
     title: "Gate: enough hits? Otherwise ALL connected sources in parallel into the same company table"
@@ -63,13 +63,13 @@ steps:
     title: "Company gate: ICP check as a research agent column (company_research)"
     tools: [wissen_asset_get, workspace_table_add_column, workspace_table_run_column, workspace_table_get]
     gate: "Column icp (company_research, output_schema fits/reason/source) exists; every later paid column carries run_condition {column:'icp.passt', op:'equals', value:true}"
-    check: "Sample of 10 via row_ids: the verdict matches your own view; the yes share is neither 0 % nor 100 %"
-    on_error: "With 0 % or 100 % identical verdicts first check placeholders (empty input), then the rule in instructions; a row without evidence = fits false with a reason, not an error"
+    check: "Sample of SAMPLE_ROWS via row_ids: the verdict matches your own view; the yes share is neither none nor all"
+    on_error: "With all verdicts identical (all yes or all no) first check placeholders (empty input), then the rule in instructions; a row without evidence = fits false with a reason, not an error"
   - id: signal
     title: "Signal with date AND link, only behind the company gate"
     tools: [workspace_table_add_column, workspace_table_run_column, workspace_table_get]
     gate: "output_schema requires date and link; following columns gate on signal.im_fenster equals true"
-    check: "In the sample of 10 every filled cell has a date within signal_window_days and a link that opens"
+    check: "In the sample of SAMPLE_ROWS every filled cell has a date within signal_window_days and a link that opens"
     on_error: "Without date or link the signal does not count; sharpen the instruction, do not loosen the gate"
   - id: person
     title: "Person as a cascade: pool → imprint/managing director → people search, each stage only for companies without a hit before"
@@ -81,7 +81,7 @@ steps:
     title: "Email: mail pattern before the enrichment provider (one waterfall column), then resolve_contact; never glue two addresses together"
     tools: [workspace_table_add_column, workspace_table_run_column, workspace_table_preflight, workspace_table_get]
     gate: "email_person carries waterfall [email-finder, fullenrich] (the provider only if connected, otherwise only email-finder); workspace_table_preflight reports no 'adressen_verklebt'; the send contact column has personal_email_column + company_email_fallback:true"
-    check: "Sample of 10: no cell contains two '@'; the email status of the send contact shows personal or company_fallback"
+    check: "Sample of SAMPLE_ROWS: no cell contains two '@'; the email status of the send contact shows personal or company_fallback"
     on_error: "Delete the glue formula or never build it; the choice is made only by the resolve_contact column"
   - id: validation
     title: "Validate the chosen address and gate on 'valid'"
@@ -93,7 +93,7 @@ steps:
     title: "Salutation on a capable small model with a hard format gate"
     tools: [workspace_table_add_column, workspace_table_run_column, workspace_table_get, workspace_table_preflight]
     gate: "The salutation runs on the platform's capable small model tier (HAIKU), never the smallest; the enroll gate contains {op:'contains', column:'<salutation>', value:'<fixed opening of your formal salutation>'}; preflight without 'anrede_kleinstmodell' and 'anrede_ohne_formtor'"
-    check: "All 10 samples: exactly one line, formal salutation with last name, no first name, no explanation, no prompt echo"
+    check: "All SAMPLE_ROWS samples: exactly one line, formal salutation with last name, no first name, no explanation, no prompt echo"
     on_error: "Many empty salutations: first run_health; the gate before it (address or validation) usually blocks; trace the cause one stage to the left"
   - id: history
     title: "History: whoever is already enrolled or has replied stays out"
@@ -122,13 +122,13 @@ Related: [`build-gtm-workflow`](../../skills/build-gtm-workflow/SKILL.md) explai
 
 Modules used, in order (the how lives in the module; this play adds only its own order, gates and parameters):
 
-1. [02-playbook-and-workspace-map](../../modules/02-playbook-and-workspace-map.md): orient, read playbook, sequence and Wissen ids
+0. Shared step [orient](../../modules/_shared-steps.md#orient): read playbook, sequence and Wissen ids
+1. [02-playbook-and-workspace-map](../../modules/02-playbook-and-workspace-map.md): link the table to the playbook
 2. [03-find-sources](../../modules/03-find-sources.md): pool lookalike first, then all connected sources for the gap
 3. [04-qualify-companies](../../modules/04-qualify-companies.md): ICP check and dated signal
 4. [05-find-and-link-contacts](../../modules/05-find-and-link-contacts.md): contact cascade as lead rows linked to the company
 5. [06-qualify-and-enrich-contacts](../../modules/06-qualify-and-enrich-contacts.md): email, validation, salutation, history
-6. [07-copy-and-sequence](../../modules/07-copy-and-sequence.md): only the slots the copy reads
-7. [08-enrollment](../../modules/08-enrollment.md): acceptance check, then a small first batch
+6. [08-enrollment](../../modules/08-enrollment.md): acceptance check, then a small first batch
 
 ## Purpose
 
@@ -147,35 +147,27 @@ Three rules for **every** stage:
    the column is created (an ungated column runs ungated once). A column in the wrong place is
    reordered with `workspace_table_update { "column_order": "dependency" }`, never deleted and
    recreated.
-3. **Sample before volume:** about 10 rows via `row_ids`, read them with `workspace_table_get`,
+3. **Sample before volume:** about SAMPLE_ROWS rows via `row_ids`, read them with `workspace_table_get`,
    then the whole column in **one** call.
 
-Play specific decisions per stage:
+Play specific decisions per stage (the how is in the linked module):
 
-- **Sources.** One lookalike source fills company and contact table at once (seeds explicit,
-  never guessed). Only below `min_hits` do the pool filter and **every** connected live source
-  run in parallel into the **same** company table, which deduplicates by domain. A source with
-  0 hits is loosened once, then the next connected source takes over, with one sentence in the
-  chat saying why. A source with `connected: false` is never called.
-- **Company gate.** Research agent column with fits, reason and source; every later paid column
-  gates on `icp.passt = true`.
-- **Signal.** Date and link are required fields; following columns gate on
-  `signal.im_fenster = true` (window = `signal_window_days`).
-- **Person.** Cascade on the company table, cheapest first, each stage only where the previous
-  stayed empty: `pool_director` → `impressum_kontakt` → a connected register API (only if one is
-  connected) → `research_people`. One `create_lead` column per stage; gate only on what the copy
-  reads, otherwise the play produces 0 leads.
-- **Email.** One waterfall column (mail pattern first, a paid enrichment provider last and only
-  if connected), then `resolve_contact` with `personal_email_column` and
-  `company_email_fallback: true`. Never a formula that glues two addresses together.
-- **Validation.** Enrollment gates on `email_check.status = 'valid'` (excludes catch all).
-- **Salutation.** A capable small model, never the smallest tier (prompt echo). The enroll gate
-  checks the fixed opening of your formal salutation, not just `is_not_empty`.
-- **History.** Formula `{{lead.status}}`; enrollment gates on `pending`.
-- **Enroll.** `playbook_table_link` first (without it the `{{cell.*}}` slots stay empty and the
-  sequence never sends); enroll column with `auto_run: false` and the triple gate (valid email,
-  salutation format, history pending); preflight with `expect: ['enrolls_leads']` must return
-  `findings: []`; then a first batch of at most `MAX_FIRST_BATCH`.
+- **Sources** ([03](../../modules/03-find-sources.md)): one lookalike source first; only below
+  `min_hits` every connected live source in parallel into the same company table.
+- **Company gate** ([04](../../modules/04-qualify-companies.md)): every later paid column gates on
+  `icp.passt = true`.
+- **Signal** ([04](../../modules/04-qualify-companies.md)): date and link required; following
+  columns gate on `signal.im_fenster = true` (window = `signal_window_days`).
+- **Person** ([05](../../modules/05-find-and-link-contacts.md)): cascade on the company table,
+  cheapest first; gate only on what the copy reads, otherwise the play produces 0 leads.
+- **Email, validation, salutation, history** ([06](../../modules/06-qualify-and-enrich-contacts.md)):
+  enrollment gates on `email_check.status = 'valid'`, on the fixed opening of your formal
+  salutation and on history `pending`.
+- **Enroll** ([08](../../modules/08-enrollment.md)): `playbook_table_link` first, enroll column with
+  `auto_run: false` and the triple gate, preflight with `expect: ['enrolls_leads']` returns
+  `findings: []`, then a first batch of at most `MAX_FIRST_BATCH`.
+
+The step by step recipe with every tool call is [recipe.md](recipe.md).
 
 The acceptance check knows the traps of this recipe as rules (`adressen_verklebt`,
 `anrede_ohne_formtor`, `anrede_kleinstmodell`, `versand_ohne_validierung`).
@@ -195,9 +187,9 @@ The acceptance check knows the traps of this recipe as rules (`adressen_verklebt
 
 ## Example
 
-"Companies in Acme's target group with a hiring signal, a decision maker with email,
+"Tax firms in one region that opened a new office, a partner with email,
 enrolled." Orient (ids from the answers) → lookalike preview and run; enough hits, so no live
-source → ICP column, sample of 10, whole column → signal column with date and link → contact
+source → ICP column, sample of SAMPLE_ROWS, whole column → signal column with date and link → contact
 cascade, one or two people per company → email waterfall and `resolve_contact` → validation →
 salutation with format gate → history → `playbook_table_link`, enroll column, preflight with no
 findings → first batch, `list_enrollments` and `preview_sequence_for_lead` read → the human

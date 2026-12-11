@@ -27,7 +27,7 @@ The user names an external tool ("use data vendor X for this", "check the emails
 
 This play combines:
 
-- [Module 9: React to an event automatically](../../modules/09-reply-handling.md)
+- [Module 9: reply handling and event workflows](../../modules/09-reply-handling.md)
 
 The steps below are the ones only this play adds.
 

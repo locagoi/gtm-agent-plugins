@@ -19,8 +19,8 @@ params:
     default: []
     source: "wissen:icp"
   - name: personas
-    description: "Three roles per business"
-    default: ["head of sales", "business development", "owner or managing director"]
+    description: "Three roles per business, from your persona knowledge (for example owner, operations lead, purchasing)"
+    default: null
     source: "wissen:persona"
   - name: entry_offer
     description: "A concrete, low risk entry offer with a number (for example a small first scope, then usage based or a retainer, the customer decides)"
@@ -54,14 +54,14 @@ steps:
   - id: source_fit
     title: "Source businesses of the niche and check fit hard"
     tools: [workspace_table_create, workspace_table_add_source, workspace_table_run_source, list_runs, workspace_table_add_column, workspace_table_preflight, workspace_table_run_column]
-    gate: "Dry run on 10 rows; fit gate column \"true\"/\"false\" with all exclusions as false"
-    check: "Read 10 true businesses: they deliver the service themselves, size in range, no exclusion criterion"
+    gate: "Dry run on SAMPLE_ROWS rows; fit gate column \"true\"/\"false\" with all exclusions as false"
+    check: "Read SAMPLE_ROWS true businesses: they deliver the service themselves, size in range, no exclusion criterion"
     on_error: "Many resellers or advisers in the result → narrow the source, do not continue with a loose gate"
   - id: people
     title: "Three personas per business with a LinkedIn profile"
     tools: [workspace_table_add_column, workspace_table_run_column, workspace_table_get]
     gate: "At least 1 person per business with a LinkedIn URL and a matching role"
-    check: "Read 10 people: role = persona, formal salutation with last name filled"
+    check: "Read SAMPLE_ROWS people: role = persona, formal salutation with last name filled"
     on_error: "No LinkedIn URL → do not enroll the person"
   - id: sequence
     title: "Three touches: invitation with the offer → reference + offer + question → a short last question"
