@@ -1,5 +1,5 @@
 ---
-name: build-a-contact-table
+name: build-contact-table-recipe
 description: "A table should turn a target group into contactable people, for example \"TARGET_COMPANIES companies in your region with a hiring signal, decision makers with email, enroll them\". The recipe has fixed gates; every step has a check before the next one costs money. Also the default path for \"find N companies\": company gate and contacts in the same pass; enrollment only on request, into a sequence with manual release."
 source: "gtm-goat-plays/tabelle_sauber_bauen"
 source_hash: "ad3278f95e0b"

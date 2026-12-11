@@ -267,3 +267,5 @@ The next region is then a new source run against the same template.
 practice, because enrichment bills only what it finds (10 for an email, 15 for a phone), but
 budget the worst case or the cap stops the run half way. Ungated, the same 500 rows
 through contact enrichment alone would be 12,500 — for a list that is 60 % wrong.
+
+**Autonomous version:** [`local-businesses-from-maps`](../../plays/local-businesses-from-maps/SKILL.md), mirrored from GTM GOAT.

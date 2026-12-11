@@ -111,3 +111,5 @@ The signal goes in line one and nowhere else:
 
 What kills this play: writing four weeks after the posting went up. Gate on `fresh`, and let
 the cold ones go.
+
+**Related plays:** [`build-contact-table`](../../plays/build-contact-table/SKILL.md) and [`vertical-email-with-buying-signal`](../../plays/vertical-email-with-buying-signal/SKILL.md), mirrored from GTM GOAT.
